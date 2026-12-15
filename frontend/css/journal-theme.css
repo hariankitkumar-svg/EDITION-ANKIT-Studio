@@ -1,0 +1,809 @@
+/* ==========================================================================
+   EDITION ANKIT — VINTAGE PRINTED FIELD JOURNAL DESIGN SYSTEM
+   Phase 1: Global Paper Texture, Physical Folder Tabs & Home Page (#home-worlds-experience)
+   (Visual redesign only — zero changes to features, routes, forms, or backend)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Canonical Field Journal Colour Palette */
+  --paper: #EFE7DC;
+  --card: #F8F0E5;
+  --pink: #FB5799;
+  --blush: #EBBFBC;
+  --kraft: #D6C4AC;
+  --green: #4F7A55;
+  --sage: #6D8A6C;
+  --light-sage: #C3CDB9;
+  --ink: #222324;
+  --ink-soft: #4A4844;
+  --line: #D8CCBA;
+
+  /* Canonical Field Journal Typography */
+  --font-logo: 'Shrikhand', Georgia, serif;
+  --font-heading: 'Archivo Black', Impact, sans-serif;
+  --font-mono-body: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-note: 'Architects Daughter', 'Comic Sans MS', cursive;
+
+  /* Dynamic mouse-tracked light/tilt state (updated by journal-texture.js) */
+  --j-rx: 0deg;
+  --j-ry: 0deg;
+  --j-mx: 50%;
+  --j-my: 20%;
+
+  /* Stacked paper edge + soft long shadow */
+  --stack-shadow:
+    4px 4px 0 var(--kraft),
+    5px 5px 0 var(--ink),
+    9px 9px 0 var(--card),
+    10px 10px 0 var(--ink),
+    18px 24px 36px rgba(34, 35, 36, 0.22);
+
+  --stack-shadow-sm:
+    3px 3px 0 var(--kraft),
+    4px 4px 0 var(--ink),
+    8px 12px 18px rgba(34, 35, 36, 0.16);
+}
+
+/* Visible Keyboard Focus */
+:focus-visible {
+  outline: 2.5px dashed var(--pink) !important;
+  outline-offset: 3px !important;
+}
+
+/* Base Paper Canvas */
+html {
+  background: var(--paper) !important;
+}
+body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-mono-body) !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   FULL-PAGE PROCEDURAL PAPER TEXTURE & FINE PRINT SPECKLE OVERLAYS
+   (pointer-events: none, fixed hardware-composited so scrolling stays 60fps)
+   ========================================================================== */
+#journal-paper-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9400;
+  pointer-events: none !important;
+  user-select: none;
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+  background-repeat: repeat;
+  background-size: 512px 512px;
+  will-change: transform;
+}
+
+#journal-speckle-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9401;
+  pointer-events: none !important;
+  user-select: none;
+  mix-blend-mode: screen;
+  opacity: 0.28;
+  background-repeat: repeat;
+  background-size: 320px 320px;
+}
+
+/* ==========================================================================
+   PHYSICAL FOLDER-TAB NAVIGATION BAR (Desktop Top, Mobile Bottom <= 800px)
+   ========================================================================== */
+.world-navbar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 12px !important;
+  gap: 10px !important;
+  top: 12px !important;
+  max-width: min(1320px, calc(100vw - 20px)) !important;
+  width: auto !important;
+  align-items: flex-end !important;
+}
+
+/* Raised Offset-Print Logo Tab */
+.wnav-brand {
+  background: var(--card) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 14px 14px 4px 14px !important;
+  padding: 7px 15px 7px 11px !important;
+  box-shadow: 3px 3px 0 var(--pink), 5px 5px 0 var(--ink) !important;
+  transform: translateZ(16px);
+}
+.wnav-wordmark {
+  font-family: var(--font-logo) !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  gap: 4px !important;
+}
+.wnav-wordmark strong {
+  font-family: var(--font-logo) !important;
+  font-weight: 400 !important;
+  color: var(--ink) !important;
+  text-shadow: 2px 2px 0 var(--blush), 3px 3px 0 rgba(34, 35, 36, 0.14);
+}
+.wnav-wordmark span {
+  font-family: var(--font-logo) !important;
+  font-weight: 400 !important;
+  color: var(--pink) !important;
+  text-shadow: 1.5px 1.5px 0 var(--ink);
+}
+.wnav-wordmark i {
+  display: none !important;
+}
+
+/* Physical Staggered Folder Tabs */
+.wnav-links {
+  display: inline-flex !important;
+  align-items: flex-end !important;
+  gap: 4px !important;
+  padding: 0 4px !important;
+}
+.wnav-link {
+  position: relative;
+  font-family: var(--font-mono-body) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: var(--ink) !important;
+  padding: 9px 14px 7px !important;
+  border-radius: 12px 12px 0 0 !important;
+  border: 2px solid var(--ink) !important;
+  border-bottom: 2px solid var(--ink) !important;
+  background: var(--kraft) !important;
+  box-shadow: 0 -2px 0 rgba(255, 255, 255, 0.45) inset, 2px 2px 0 rgba(34, 35, 36, 0.18) !important;
+  transform: translateY(3px);
+  z-index: 2;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease !important;
+}
+.wnav-link:nth-child(2n) { background: var(--light-sage) !important; }
+.wnav-link:nth-child(3n) { background: var(--blush) !important; }
+.wnav-link:hover {
+  transform: translateY(-2px) !important;
+  background: var(--card) !important;
+  z-index: 8;
+}
+.wnav-link.active {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border-bottom-color: var(--card) !important;
+  padding-top: 12px !important;
+  transform: translateY(0) !important;
+  z-index: 12;
+  box-shadow: 3px -3px 0 var(--green), 5px -1px 0 var(--ink) !important;
+}
+
+/* Navbar Action Stamps */
+.wnav-cta-group {
+  gap: 6px !important;
+  align-items: center !important;
+}
+.wnav-cta-ghost {
+  font-family: var(--font-mono-body) !important;
+  font-size: 0.70rem !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  background: var(--card) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 10px !important;
+  padding: 7px 11px !important;
+  box-shadow: 2px 2px 0 var(--sage), 4px 4px 0 var(--ink) !important;
+  transition: transform 0.14s ease !important;
+}
+.wnav-cta-ghost:hover {
+  transform: translate(-1px, -2px) !important;
+}
+.wnav-cta-ghost:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 var(--ink) !important;
+}
+
+.wnav-cta-red {
+  font-family: var(--font-heading) !important;
+  font-size: 0.70rem !important;
+  letter-spacing: 0.04em !important;
+  background: var(--pink) !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 10px !important;
+  padding: 8px 13px !important;
+  box-shadow: 3px 3px 0 var(--ink) !important;
+  transition: transform 0.14s ease !important;
+}
+.wnav-cta-red:hover {
+  transform: translate(-1px, -2px) !important;
+  background: #FF6FA8 !important;
+}
+.wnav-cta-red:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 var(--ink) !important;
+}
+
+#ae-detected-pill {
+  background: var(--green) !important;
+  color: var(--card) !important;
+  border: 2px solid var(--ink) !important;
+  box-shadow: 2px 2px 0 var(--ink) !important;
+}
+
+/* ==========================================================================
+   HOME PAGE (#home-worlds-experience) — FIELD JOURNAL + PHYSICAL FOLDERS
+   ========================================================================== */
+#home-worlds-experience {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-mono-body) !important;
+  padding-top: 84px;
+}
+
+/* Faint 18px dot-grid helper on journal card surfaces */
+.journal-dot-surface {
+  background-color: var(--card) !important;
+  background-image:
+    radial-gradient(rgba(34, 35, 36, 0.13) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 45%) !important;
+  background-size: 18px 18px, 100% 100% !important;
+}
+
+/* ---------- HERO STAGE: PHYSICAL FOLDER SHEET WITH 3D TILT & STACKED PAPER EDGES ---------- */
+#home-worlds-experience .hero-world-stage {
+  background: transparent !important;
+  color: var(--ink) !important;
+  height: auto !important;
+  min-height: 760px !important;
+  max-height: none !important;
+  margin: 18px auto 0 !important;
+  width: min(1320px, calc(100vw - 36px)) !important;
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 6px 22px 22px 22px !important;
+  padding: 58px 42px 72px !important;
+  overflow: visible !important;
+  box-shadow: var(--stack-shadow) !important;
+  background-color: var(--card) !important;
+  background-image:
+    radial-gradient(280px circle at var(--j-mx, 50%) var(--j-my, 20%), rgba(255, 255, 255, 0.72), transparent 70%),
+    radial-gradient(rgba(34, 35, 36, 0.12) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 18px 18px !important;
+  transform: perspective(1400px) rotateX(var(--j-rx, 0deg)) rotateY(var(--j-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease-out;
+}
+
+/* Back-layer physical folders peeking behind Hero sheet at distinct depths */
+#home-worlds-experience .hero-world-stage::before {
+  content: "EDITION ANKIT · FIELD DOSSIER 01";
+  position: absolute;
+  top: -30px;
+  left: 24px;
+  padding: 6px 18px 10px;
+  border: 2px solid var(--ink);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  background: var(--blush);
+  color: var(--ink);
+  font-family: var(--font-mono-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  z-index: -1;
+  transform: translateZ(-22px);
+}
+#home-worlds-experience .hero-world-stage::after {
+  content: "ARCHIVE · 25 TOOLS";
+  position: absolute;
+  top: -26px;
+  left: 280px;
+  padding: 5px 16px 9px;
+  border: 2px solid var(--ink);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  background: var(--light-sage);
+  color: var(--ink);
+  font-family: var(--font-mono-body);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  z-index: -2;
+  transform: translateZ(-40px);
+}
+
+#home-worlds-experience .hero-kicker-center {
+  top: 26px !important;
+  font-family: var(--font-note) !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  color: var(--green) !important;
+  opacity: 1 !important;
+  transform: translateX(-50%) rotate(-1.5deg) !important;
+}
+
+#home-worlds-experience .hero-giant-title {
+  top: 66px !important;
+  font-family: var(--font-heading) !important;
+  font-size: clamp(3.4rem, 10vw, 8.4rem) !important;
+  color: var(--ink) !important;
+  text-shadow:
+    4px 4px 0 var(--pink),
+    8px 8px 0 rgba(34, 35, 36, 0.16) !important;
+  letter-spacing: -0.02em !important;
+  z-index: 4 !important;
+}
+
+/* Handwritten-style Specimen Tags */
+#home-worlds-experience .hero-float-chip {
+  background: var(--blush) !important;
+  backdrop-filter: none !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 6px !important;
+  font-family: var(--font-note) !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  padding: 6px 12px !important;
+  box-shadow: 3px 3px 0 var(--ink) !important;
+  animation: none !important;
+}
+#home-worlds-experience .hfc-1 { top: 240px !important; left: 5% !important; transform: rotate(-5deg) !important; background: var(--blush) !important; }
+#home-worlds-experience .hfc-2 { top: 225px !important; right: 5% !important; transform: rotate(4deg) !important; background: var(--light-sage) !important; }
+#home-worlds-experience .hfc-3 { top: 380px !important; left: 9% !important; transform: rotate(3deg) !important; background: var(--kraft) !important; }
+
+/* Hand-Textured Engraved Cinema Lens Artwork */
+#home-worlds-experience .hero-centerpiece-orb {
+  bottom: 24px !important;
+  width: min(44vh, 36vw, 370px) !important;
+  padding: 16px;
+  border: 2.5px solid var(--ink);
+  background-color: var(--kraft);
+  background-image:
+    repeating-linear-gradient(-45deg, rgba(34, 35, 36, 0.08) 0 2px, transparent 2px 7px),
+    radial-gradient(rgba(34, 35, 36, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 6px 6px;
+  box-shadow: var(--stack-shadow-sm) !important;
+  filter: sepia(0.28) contrast(1.08) !important;
+}
+#home-worlds-experience .hero-disc-ring {
+  border: 2px dashed var(--ink) !important;
+  inset: -12px !important;
+}
+
+/* Left & Right Field Index Cards */
+#home-worlds-experience .hero-hud-left,
+#home-worlds-experience .hero-hud-right {
+  bottom: 34px !important;
+  background-color: var(--card) !important;
+  background-image: radial-gradient(rgba(34, 35, 36, 0.12) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 14px !important;
+  padding: 18px 20px !important;
+  color: var(--ink) !important;
+  box-shadow: var(--stack-shadow-sm) !important;
+}
+#home-worlds-experience .hero-hud-left { max-width: 340px !important; }
+#home-worlds-experience .hero-hud-right { min-width: 240px; }
+
+#home-worlds-experience .hero-idx-big {
+  font-family: var(--font-heading) !important;
+  color: var(--pink) !important;
+  text-shadow: 2px 2px 0 var(--ink) !important;
+}
+#home-worlds-experience .hero-idx-tot { color: var(--ink-soft) !important; opacity: 1 !important; }
+#home-worlds-experience .hero-sub-name {
+  font-family: var(--font-heading) !important;
+  font-size: 1.12rem !important;
+  color: var(--ink) !important;
+}
+#home-worlds-experience .hero-desc {
+  font-family: var(--font-mono-body) !important;
+  font-size: 0.78rem !important;
+  color: var(--ink-soft) !important;
+  opacity: 1 !important;
+}
+
+#home-worlds-experience .hero-circle-btn {
+  background: var(--kraft) !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  box-shadow: 2px 2px 0 var(--ink) !important;
+}
+#home-worlds-experience .hero-circle-btn:hover {
+  background: var(--pink) !important;
+  color: var(--ink) !important;
+  transform: translate(-1px, -2px) !important;
+}
+#home-worlds-experience .hero-launch-btn {
+  background: var(--green) !important;
+  color: var(--card) !important;
+  font-family: var(--font-heading) !important;
+  font-size: 0.74rem !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 10px !important;
+  box-shadow: 3px 3px 0 var(--ink) !important;
+}
+#home-worlds-experience .hero-launch-btn:hover {
+  background: var(--sage) !important;
+  transform: translate(-1px, -2px) !important;
+}
+
+#home-worlds-experience .hw-dot {
+  border: 2px solid var(--ink) !important;
+  background: var(--kraft) !important;
+  box-shadow: 2px 2px 0 rgba(34, 35, 36, 0.25) !important;
+}
+#home-worlds-experience .hw-dot.active {
+  background: var(--pink) !important;
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink) !important;
+}
+#home-worlds-experience .hero-specs-list {
+  color: var(--ink) !important;
+  font-family: var(--font-mono-body) !important;
+  opacity: 1 !important;
+}
+#home-worlds-experience .hero-specs-list li::after {
+  background: var(--pink) !important;
+  border: 1px solid var(--ink);
+  opacity: 1 !important;
+}
+#home-worlds-experience .hero-scroll-cue {
+  bottom: 12px !important;
+  background: var(--ink) !important;
+  color: var(--card) !important;
+  font-family: var(--font-mono-body) !important;
+  opacity: 1 !important;
+}
+
+/* ---------- MARQUEE TICKER (Printed Tape Strip) ---------- */
+#home-worlds-experience .ea-marquee-band {
+  margin-top: 38px !important;
+  background: var(--ink) !important;
+  border-top: 2px solid var(--ink) !important;
+  border-bottom: 2px solid var(--ink) !important;
+  padding: 13px 0 !important;
+}
+#home-worlds-experience .ea-marquee-track {
+  font-family: var(--font-heading) !important;
+  color: var(--card) !important;
+  font-size: 1rem !important;
+}
+#home-worlds-experience .ea-marquee-track span.m-sep {
+  color: var(--pink) !important;
+}
+
+/* ---------- SECTION 2: SIX FLAGSHIP WORLDS (Physical Folder Cards) ---------- */
+#home-worlds-experience .split-worlds-band {
+  background: transparent !important;
+  padding: 72px 0 !important;
+}
+#home-worlds-experience .sw-band-head .mono {
+  font-family: var(--font-note) !important;
+  font-size: 1rem !important;
+  color: var(--green) !important;
+  text-transform: none !important;
+}
+#home-worlds-experience .sw-band-head h2 {
+  font-family: var(--font-heading) !important;
+  color: var(--ink) !important;
+  text-shadow: 3px 3px 0 var(--pink), 5px 5px 0 rgba(34, 35, 36, 0.14) !important;
+}
+#home-worlds-experience .sw-band-head p {
+  font-family: var(--font-mono-body) !important;
+  color: var(--ink-soft) !important;
+}
+
+#home-worlds-experience .split-cards-grid {
+  gap: 28px !important;
+}
+#home-worlds-experience .split-world-card {
+  position: relative;
+  background-color: var(--card) !important;
+  background-image:
+    radial-gradient(240px circle at var(--j-mx, 30%) var(--j-my, 20%), rgba(255, 255, 255, 0.7), transparent 70%),
+    radial-gradient(rgba(34, 35, 36, 0.11) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 18px 18px !important;
+  color: var(--ink) !important;
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 4px 18px 18px 18px !important;
+  box-shadow: var(--stack-shadow-sm) !important;
+  padding: 24px !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+#home-worlds-experience .split-world-card::before {
+  content: "FILE";
+  position: absolute;
+  top: -18px;
+  left: -2px;
+  background: var(--kraft);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: 2px 10px;
+  font-family: var(--font-mono-body);
+  font-size: 0.60rem;
+  font-weight: 700;
+}
+#home-worlds-experience .split-world-card:nth-child(2n)::before { background: var(--blush); }
+#home-worlds-experience .split-world-card:nth-child(3n)::before { background: var(--light-sage); }
+#home-worlds-experience .split-world-card:hover {
+  transform: translate(-2px, -4px) !important;
+  box-shadow: 5px 5px 0 var(--pink), 7px 7px 0 var(--ink), 12px 18px 24px rgba(34, 35, 36, 0.2) !important;
+}
+#home-worlds-experience .split-world-card h3,
+#home-worlds-experience .split-world-card strong {
+  font-family: var(--font-heading) !important;
+  color: var(--ink) !important;
+}
+#home-worlds-experience .split-world-card p {
+  font-family: var(--font-mono-body) !important;
+  color: var(--ink-soft) !important;
+  font-size: 0.80rem !important;
+}
+#home-worlds-experience .split-world-card .swc-live-art {
+  background-color: var(--paper) !important;
+  background-image: repeating-linear-gradient(-45deg, rgba(34, 35, 36, 0.04) 0 2px, transparent 2px 8px) !important;
+  border: 1.5px dashed var(--ink) !important;
+  border-radius: 8px !important;
+  color: var(--ink) !important;
+  padding: 11px 12px !important;
+}
+#home-worlds-experience .split-world-card .swc-live-art span {
+  color: var(--ink) !important;
+  border-color: var(--ink) !important;
+}
+#home-worlds-experience .split-world-card button,
+#home-worlds-experience .split-world-card .swc-cta {
+  background: var(--green) !important;
+  color: var(--card) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 8px !important;
+  font-family: var(--font-mono-body) !important;
+  font-weight: 600 !important;
+  box-shadow: 2px 2px 0 var(--ink) !important;
+}
+
+/* ---------- SECTION 3: LIVE NLE TIMELINE DECK (Field Log Sheet) ---------- */
+#home-worlds-experience .cravings-kinetic-band {
+  background: transparent !important;
+  color: var(--ink) !important;
+  padding: 72px 4vw !important;
+}
+#home-worlds-experience .cravings-kicker {
+  font-family: var(--font-note) !important;
+  font-size: 1.05rem !important;
+  color: var(--pink) !important;
+  text-transform: none !important;
+}
+#home-worlds-experience .cravings-headline {
+  font-family: var(--font-heading) !important;
+  color: var(--ink) !important;
+  text-shadow: 3px 3px 0 var(--light-sage), 5px 5px 0 rgba(34, 35, 36, 0.14) !important;
+}
+#home-worlds-experience .cravings-sub {
+  font-family: var(--font-mono-body) !important;
+  color: var(--ink-soft) !important;
+}
+#home-worlds-experience .stretch-track {
+  background: var(--paper) !important;
+  border: 2px solid var(--ink) !important;
+  height: 14px !important;
+}
+#home-worlds-experience .stretch-fill {
+  background: var(--pink) !important;
+}
+#home-worlds-experience .live-nle-deck {
+  background-color: var(--card) !important;
+  background-image: radial-gradient(rgba(34, 35, 36, 0.12) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--stack-shadow) !important;
+  color: var(--ink) !important;
+}
+#home-worlds-experience .nle-deck-top {
+  color: var(--ink) !important;
+  border-bottom: 1.5px dashed var(--line) !important;
+  font-family: var(--font-mono-body) !important;
+}
+#home-worlds-experience .nle-deck-tracks {
+  background: var(--paper) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+}
+#home-worlds-experience .nle-track-lbl { color: var(--ink) !important; }
+#home-worlds-experience .nle-clip {
+  border: 1.5px solid var(--ink) !important;
+  color: var(--ink) !important;
+  background: var(--light-sage) !important;
+  font-family: var(--font-mono-body) !important;
+}
+#home-worlds-experience .nle-track-row:nth-child(2) .nle-clip { background: var(--blush) !important; }
+#home-worlds-experience .nle-track-row:nth-child(3) .nle-clip { background: var(--kraft) !important; }
+#home-worlds-experience .nle-track-row:nth-child(4) .nle-clip { background: var(--green) !important; color: var(--card) !important; }
+#home-worlds-experience .nle-playhead { background: var(--pink) !important; width: 3px !important; }
+
+/* ---------- SECTION 4: ALL 25 TOOLS ARCHIVE ---------- */
+#home-worlds-experience .editorial-unlock-band {
+  background: transparent !important;
+  color: var(--ink) !important;
+  padding: 68px 4vw 110px !important;
+}
+#home-worlds-experience .eu-kicker-sm { color: var(--ink-soft) !important; font-family: var(--font-mono-body) !important; }
+#home-worlds-experience .eu-kicker-red { color: var(--pink) !important; font-family: var(--font-note) !important; font-size: 1.15rem !important; text-transform: none !important; }
+#home-worlds-experience .eu-giant {
+  font-family: var(--font-heading) !important;
+  color: var(--ink) !important;
+  text-shadow: 3px 3px 0 var(--kraft), 6px 6px 0 rgba(34, 35, 36, 0.14) !important;
+}
+#home-worlds-experience .eu-step-bar {
+  background: var(--paper) !important;
+  border: 1.5px solid var(--ink) !important;
+  height: 12px !important;
+}
+#home-worlds-experience .eu-step-bar.active { background: var(--green) !important; }
+#home-worlds-experience .ugb-head { border-bottom: 2px solid var(--ink) !important; }
+#home-worlds-experience .ugb-title { font-family: var(--font-heading) !important; color: var(--ink) !important; }
+#home-worlds-experience .ugb-count {
+  background: var(--blush) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  font-family: var(--font-mono-body) !important;
+}
+#home-worlds-experience .unlock-tool-card {
+  background-color: var(--card) !important;
+  background-image: radial-gradient(rgba(34, 35, 36, 0.1) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--stack-shadow-sm) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+#home-worlds-experience .unlock-tool-card:hover {
+  transform: translate(-2px, -3px) !important;
+  box-shadow: 4px 4px 0 var(--pink), 6px 6px 0 var(--ink) !important;
+}
+#home-worlds-experience .unlock-tool-card .utc-ico {
+  background: var(--kraft) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+}
+#home-worlds-experience .unlock-tool-card .utc-badge {
+  background: var(--light-sage) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+}
+#home-worlds-experience .unlock-tool-card strong { font-family: var(--font-heading) !important; color: var(--ink) !important; }
+#home-worlds-experience .unlock-tool-card small { font-family: var(--font-mono-body) !important; color: var(--ink-soft) !important; }
+#home-worlds-experience .unlock-tool-card .utc-open { font-family: var(--font-mono-body) !important; color: var(--green) !important; font-weight: 700 !important; }
+
+.scroll-tc-hud {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  box-shadow: 3px 3px 0 var(--ink) !important;
+}
+
+/* ==========================================================================
+   MOBILE & NARROW SCREENS (<= 800px): Single Column + Bottom Navigation
+   ========================================================================== */
+@media (max-width: 800px) {
+  #home-worlds-experience {
+    padding-top: 22px !important;
+    padding-bottom: 92px !important;
+  }
+
+  /* Move navigation bar cleanly to the bottom */
+  .world-navbar {
+    top: auto !important;
+    bottom: 10px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100vw - 16px) !important;
+    max-width: 100% !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: var(--card) !important;
+    border: 2.5px solid var(--ink) !important;
+    border-radius: 16px !important;
+    padding: 8px 10px !important;
+    box-shadow: 4px 4px 0 var(--kraft), 5px 5px 0 var(--ink) !important;
+    z-index: 200 !important;
+  }
+  .wnav-brand {
+    padding: 4px 8px !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  .wnav-links {
+    display: inline-flex !important;
+    max-width: 56vw;
+    overflow-x: auto !important;
+    gap: 4px !important;
+  }
+  .wnav-link {
+    border-radius: 8px !important;
+    padding: 6px 9px !important;
+    font-size: 0.62rem !important;
+    transform: none !important;
+    white-space: nowrap !important;
+  }
+  .wnav-link.active {
+    padding-top: 6px !important;
+    border-bottom-color: var(--ink) !important;
+    background: var(--pink) !important;
+    box-shadow: none !important;
+  }
+  .wnav-cta-group { display: none !important; }
+
+  #home-worlds-experience .hero-world-stage {
+    width: calc(100vw - 24px) !important;
+    min-height: 0 !important;
+    margin-top: 26px !important;
+    padding: 28px 18px 34px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+    transform: none !important;
+  }
+  #home-worlds-experience .hero-world-stage::after { display: none !important; }
+  #home-worlds-experience .hero-world-stage::before { left: 10px !important; font-size: 0.58rem !important; }
+  #home-worlds-experience .hero-kicker-center,
+  #home-worlds-experience .hero-giant-title,
+  #home-worlds-experience .hero-centerpiece-orb,
+  #home-worlds-experience .hero-hud-left,
+  #home-worlds-experience .hero-hud-right,
+  #home-worlds-experience .hero-scroll-cue {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #home-worlds-experience .hero-kicker-center { text-align: center !important; }
+  #home-worlds-experience .hero-giant-title { font-size: clamp(2.5rem, 12vw, 3.8rem) !important; }
+  #home-worlds-experience .hero-float-chip { display: none !important; }
+  #home-worlds-experience .hero-centerpiece-orb { width: 220px !important; height: 220px !important; }
+  #home-worlds-experience .hero-specs-list { align-items: flex-start !important; }
+
+  #home-worlds-experience .split-cards-grid,
+  #home-worlds-experience .cravings-inner,
+  #home-worlds-experience .unlock-tools-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  #home-worlds-experience .cravings-inner > *,
+  #home-worlds-experience .live-nle-deck {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #home-worlds-experience .nle-deck-tracks { overflow-x: auto !important; }
+  .scroll-tc-hud { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  #home-worlds-experience .hero-world-stage {
+    transform: none !important;
+  }
+}

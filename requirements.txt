@@ -1,0 +1,29 @@
+# EDITION ANKIT Studio — Full Dependencies
+# Install with: pip install -r requirements.txt
+
+# High-Concurrency FastAPI Web Engine
+fastapi>=0.115.0
+uvicorn>=0.32.0
+python-multipart>=0.0.20
+pydantic>=2.9.0
+psutil>=5.9.0
+requests>=2.32.0
+
+# Video, Audio, Optical Flow & Image Processing
+opencv-python-headless>=4.10.0
+numpy>=2.0.0
+scipy>=1.14.0
+librosa>=0.10.2
+pillow>=11.0.0
+imageio-ffmpeg>=0.6.0
+scenedetect>=0.6.5
+
+# Local ONNX Neural Engines (Real-ESRGAN x4v3, YuNet Face Lock, ViT-GPT2, Whisper STT, RapidOCR, Kim_Vocal_2, U2-NetP)
+onnxruntime>=1.19.0
+rapidocr-onnxruntime>=1.3.0
+
+# Exact KB/MB PDF Compression & Document Parsing
+pymupdf>=1.24.0
+
+# Multi-Platform 4K Video & HQ Audio Ingestion (YouTube 4K, Instagram, Spotify Match, SoundCloud, TikTok, FB)
+yt-dlp>=2025.1.1

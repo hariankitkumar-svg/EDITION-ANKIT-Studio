@@ -1,0 +1,39 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Secrets & Environment Variables (NEVER commit API keys!)
+.env
+*.env
+!.env.example
+
+# Runtime Data, Temporary Uploads, Renders & Local SQLite Databases
+data/jobs/
+data/tools/
+data/uploads/
+data/montage/
+data/ai_assistant/
+data/desktop_projects/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/**/*.db
+data/**/*.db-shm
+data/**/*.db-wal
+
+# Large Neural ONNX Weights (>100 MB exceeds GitHub file limit; auto-downloaded on first run)
+data/models/**/*.onnx
+data/models/**/*.bin
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

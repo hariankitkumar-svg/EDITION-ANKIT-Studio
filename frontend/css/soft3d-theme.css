@@ -1,0 +1,890 @@
+/* ==========================================================================
+   EDITION ANKIT — SOFT 3D (NEUMORPHIC) DESIGN SYSTEM
+   Source of truth: design-reference/UI-2.html
+   Shared tokens + Phase 1: Global Raised Navbar & Home Page (#home-worlds-experience)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Core Soft 3D Design Tokens */
+  --s3d-page-bg: radial-gradient(1100px 700px at 30% 0, #F6F5F2, #DCDBD6);
+  --s3d-bg-solid: #DCDBD6;
+  --s3d-face: linear-gradient(165deg, #FCFBF9, #E8E7E3 45%, #D5D3CE);
+  --s3d-well: #D8D7D2;
+  --s3d-tube: linear-gradient(180deg, #A9D0FF, #2F86F5 42%, #0C4BA8);
+  --s3d-ball: radial-gradient(circle at 32% 26%, #FFF, #E8E7E3 40%, #B3B1AA);
+  --s3d-accent: #1A73E8;
+  --s3d-text: #222326;
+  --s3d-muted: #5C5D63;
+  --s3d-font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Dynamic mouse-tracked light offsets (updated by soft3d-motion.js on mouse devices) */
+  --x: 8px;
+  --y: 10px;
+
+  /* Three Canonical Depth Levels */
+  --s3d-l1-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -4px 8px #8a857a2b,
+    0 3px 0 #d2d0ca,
+    0 6px 0 #c4c1ba,
+    0 8px 0 #b8b5ad,
+    var(--x) calc(var(--y) + 16px) 28px #5f5a5066,
+    calc(var(--x) * -1) calc(var(--y) * -1) 20px #fff;
+
+  --s3d-l2-shadow:
+    inset 0 2px 1px #fff,
+    inset 0 -3px 6px #7a766c33,
+    0 5px 0 #bab7af,
+    var(--x) 14px 18px #5f5a505c;
+
+  --s3d-l2-tube-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 6px rgba(12, 75, 168, 0.45),
+    0 5px 0 #0A3C87,
+    var(--x) 14px 20px rgba(12, 75, 168, 0.36);
+
+  --s3d-l2-press-shadow:
+    inset 0 4px 8px #5f5a5070,
+    inset 0 1px 2px #6e695f66,
+    0 1px 0 #fff;
+
+  --s3d-l3-shadow:
+    inset 0 5px 9px #7f7a7075,
+    inset 0 1px 2px #6e695f70,
+    0 1.5px 0 #fff;
+
+  --s3d-knob-shadow:
+    inset 0 -2px 4px #6e695f45,
+    0 3px 0 #aeaba3,
+    var(--x) 9px 11px #5f5a5070;
+
+  --s3d-row-shadow:
+    inset 0 -2px 5px #7a766c26,
+    0 5px 0 #bcb9b1,
+    0 11px 13px #5f5a504d;
+}
+
+/* Global Visible Blue Focus Ring */
+:focus-visible {
+  outline: 2.5px solid var(--s3d-accent) !important;
+  outline-offset: 3px !important;
+}
+
+/* Base Page Canvas & Inter Typography on Home */
+html {
+  background: var(--s3d-bg-solid) !important;
+}
+body {
+  background: var(--s3d-page-bg) !important;
+  color: var(--s3d-text) !important;
+  font-family: var(--s3d-font) !important;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   GLOBAL RAISED NAVBAR (Level 1/2 Soft 3D Bar; Active Link Pressed In)
+   ========================================================================== */
+.world-navbar {
+  background: var(--s3d-face) !important;
+  backdrop-filter: none !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  border-radius: 999px !important;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -3px 7px #8a857a2b,
+    0 3px 0 #d2d0ca,
+    0 6px 0 #c4c1ba,
+    var(--x) 16px 26px #5f5a5059,
+    calc(var(--x) * -0.7) calc(var(--y) * -0.7) 16px #fff !important;
+  padding: 7px 10px 7px 14px !important;
+  gap: 12px !important;
+}
+
+.wnav-wordmark {
+  font-family: var(--s3d-font) !important;
+  color: var(--s3d-text) !important;
+  text-shadow: 0 1px 0 #fff;
+}
+.wnav-wordmark strong { color: var(--s3d-text) !important; font-weight: 800 !important; }
+.wnav-wordmark span { color: var(--s3d-muted) !important; font-weight: 600 !important; }
+.wnav-wordmark i { background: #bcb9b1 !important; }
+
+.wnav-link {
+  font-family: var(--s3d-font) !important;
+  color: var(--s3d-muted) !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  padding: 8px 13px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease !important;
+}
+.wnav-link:hover {
+  color: var(--s3d-text) !important;
+  background: var(--s3d-face) !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  box-shadow: inset 0 1.5px 0 #fff, 0 3px 0 #bab7af, 4px 8px 12px #5f5a5042 !important;
+  transform: translateY(-2px) !important;
+}
+.wnav-link.active,
+.wnav-link:active {
+  color: var(--s3d-accent) !important;
+  background: var(--s3d-well) !important;
+  border-color: transparent !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+  transform: translateY(1px) !important;
+}
+
+/* Navbar Pill Buttons (Level 2) + Primary CTA (Glossy Tube) */
+.wnav-cta-ghost {
+  font-family: var(--s3d-font) !important;
+  background: var(--s3d-face) !important;
+  color: var(--s3d-text) !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  font-weight: 600 !important;
+  font-size: 0.76rem !important;
+  box-shadow: var(--s3d-l2-shadow) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.wnav-cta-ghost:hover {
+  transform: translateY(-2px) !important;
+}
+.wnav-cta-ghost:active {
+  transform: translateY(4px) !important;
+  box-shadow: var(--s3d-l2-press-shadow) !important;
+}
+
+.wnav-cta-red {
+  font-family: var(--s3d-font) !important;
+  background: var(--s3d-tube) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid !important;
+  border-color: #cde3ff #5ea0fa #0c4ba8 #8ec2ff !important;
+  border-radius: 999px !important;
+  padding: 9px 16px !important;
+  font-weight: 700 !important;
+  font-size: 0.76rem !important;
+  letter-spacing: 0.03em !important;
+  box-shadow: var(--s3d-l2-tube-shadow) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.wnav-cta-red:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.04);
+}
+.wnav-cta-red:active {
+  transform: translateY(4px) !important;
+  box-shadow: inset 0 4px 8px rgba(8, 39, 92, 0.75), 0 1px 0 #fff !important;
+}
+
+/* Navbar Ae 24 status pill + floating Timecode HUD in Soft 3D */
+#ae-detected-pill {
+  background: var(--s3d-well) !important;
+  color: var(--s3d-text) !important;
+  border: none !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+}
+.scroll-tc-hud {
+  background: var(--s3d-face) !important;
+  color: var(--s3d-text) !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  box-shadow: var(--s3d-l2-shadow) !important;
+}
+
+/* ==========================================================================
+   HOME PAGE (#home-worlds-experience) — SOFT 3D RESTYLE
+   ========================================================================== */
+#home-worlds-experience {
+  background: var(--s3d-page-bg) !important;
+  color: var(--s3d-text) !important;
+  font-family: var(--s3d-font) !important;
+}
+
+/* ---------- SECTION 1: HERO WORLD STAGE ---------- */
+#home-worlds-experience .hero-world-stage {
+  background: var(--s3d-page-bg) !important;
+  color: var(--s3d-text) !important;
+  min-height: 760px !important;
+  padding-top: 96px;
+}
+
+#home-worlds-experience .hero-kicker-center {
+  color: var(--s3d-accent) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  background: var(--s3d-well) !important;
+  padding: 7px 18px !important;
+  border-radius: 999px !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+#home-worlds-experience .hero-giant-title {
+  font-family: var(--s3d-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--s3d-text) !important;
+  text-shadow:
+    0 1px 0 #fff,
+    0 3px 0 #c6c3bc,
+    0 6px 0 #bab7af,
+    0 14px 20px #6e695f45 !important;
+  top: 15.5vh !important;
+  font-size: clamp(3.6rem, 11vw, 9.6rem) !important;
+}
+
+/* Raised Level 2 Floating Spec Chips */
+#home-worlds-experience .hero-float-chip {
+  background: var(--s3d-face) !important;
+  backdrop-filter: none !important;
+  color: var(--s3d-text) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 600 !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  box-shadow: var(--s3d-l2-shadow) !important;
+  padding: 9px 16px !important;
+}
+
+/* Centerpiece Cinema Prime Lens seated inside a Soft 3D Raised Housing */
+#home-worlds-experience .hero-centerpiece-orb {
+  bottom: -11vh !important;
+  width: min(50vh, 42vw, 440px) !important;
+  padding: 18px;
+  background: var(--s3d-face);
+  border: 1.5px solid;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff;
+  box-shadow: var(--s3d-l1-shadow) !important;
+  filter: none !important;
+}
+#home-worlds-experience .hero-disc-ring {
+  border: 1.5px dashed #aba8a0 !important;
+}
+
+/* Left & Right Hero HUD Panels — Level 1 Raised Soft 3D Cards! */
+#home-worlds-experience .hero-hud-left,
+#home-worlds-experience .hero-hud-right {
+  background: radial-gradient(240px circle at var(--mx, 15%) var(--my, 0%), #fff, #fff0 70%), var(--s3d-face) !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  border-radius: 22px !important;
+  box-shadow: var(--s3d-l1-shadow) !important;
+  padding: 20px 22px !important;
+  color: var(--s3d-text) !important;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#home-worlds-experience .hero-hud-left {
+  max-width: 345px !important;
+  bottom: 54px !important;
+}
+#home-worlds-experience .hero-hud-right {
+  bottom: 54px !important;
+  min-width: 245px;
+}
+
+#home-worlds-experience .hero-idx-big {
+  font-family: var(--s3d-font) !important;
+  font-weight: 800 !important;
+  color: var(--s3d-accent) !important;
+  text-shadow: 0 1.5px 0 #fff !important;
+}
+#home-worlds-experience .hero-idx-tot {
+  color: var(--s3d-muted) !important;
+  opacity: 1 !important;
+}
+#home-worlds-experience .hero-sub-name {
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+  font-size: 1.15rem !important;
+  color: var(--s3d-text) !important;
+  text-shadow: 0 1.5px 0 #fff;
+  position: relative;
+  z-index: 1;
+}
+#home-worlds-experience .hero-desc {
+  color: var(--s3d-muted) !important;
+  opacity: 1 !important;
+  font-size: 0.86rem !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Round 3D Ball Knob Nav Arrows */
+#home-worlds-experience .hero-circle-btn {
+  background: var(--s3d-ball) !important;
+  color: var(--s3d-text) !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  box-shadow: var(--s3d-knob-shadow) !important;
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+#home-worlds-experience .hero-circle-btn:hover {
+  transform: translateY(-2px) !important;
+  color: var(--s3d-accent) !important;
+}
+#home-worlds-experience .hero-circle-btn:active {
+  transform: translateY(3px) !important;
+  box-shadow: var(--s3d-l2-press-shadow) !important;
+}
+
+/* Hero Primary CTA — Glossy Blue Tube */
+#home-worlds-experience .hero-launch-btn {
+  background: var(--s3d-tube) !important;
+  color: #FFFFFF !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+  border: 1.5px solid !important;
+  border-color: #cde3ff #5ea0fa #0c4ba8 #8ec2ff !important;
+  border-radius: 999px !important;
+  padding: 11px 20px !important;
+  box-shadow: var(--s3d-l2-tube-shadow) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+#home-worlds-experience .hero-launch-btn:hover {
+  transform: translateY(-2px) !important;
+}
+#home-worlds-experience .hero-launch-btn:active {
+  transform: translateY(4px) !important;
+  box-shadow: inset 0 4px 8px rgba(8, 39, 92, 0.75), 0 1px 0 #fff !important;
+}
+
+/* World Selector Dots — Sunken Well + 3D Ball Knobs */
+#home-worlds-experience .hero-world-dots {
+  background: var(--s3d-well);
+  padding: 7px 10px;
+  border-radius: 999px;
+  box-shadow: var(--s3d-l3-shadow);
+}
+#home-worlds-experience .hw-dot {
+  width: 24px !important;
+  height: 24px !important;
+  background: var(--s3d-ball) !important;
+  border: 1.5px solid #fff !important;
+  box-shadow: var(--s3d-knob-shadow) !important;
+}
+#home-worlds-experience .hw-dot.active {
+  background: radial-gradient(circle at 42% 38%, #a9d0ff 0, #1a73e8 6px, #0c4ba8 9px, #eeede9 10px, #c4c2bc) !important;
+  transform: scale(1.14) !important;
+  box-shadow: inset 0 2px 4px rgba(12, 75, 168, 0.35), 0 3px 0 #aeaba3 !important;
+}
+
+#home-worlds-experience .hero-specs-list {
+  color: var(--s3d-muted) !important;
+  opacity: 1 !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 600 !important;
+  font-size: 0.76rem !important;
+}
+#home-worlds-experience .hero-specs-list li::after {
+  background: var(--s3d-accent) !important;
+  opacity: 1 !important;
+}
+
+#home-worlds-experience .hero-scroll-cue {
+  background: var(--s3d-well) !important;
+  color: var(--s3d-muted) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  padding: 6px 16px !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+}
+
+/* ---------- MARQUEE TICKER (Level 3 Sunken Channel) ---------- */
+#home-worlds-experience .ea-marquee-band {
+  background: var(--s3d-well) !important;
+  border-top: 1px solid #c2bfb8 !important;
+  border-bottom: 1.5px solid #fff !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+  padding: 15px 0 !important;
+}
+#home-worlds-experience .ea-marquee-track {
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+  font-size: 0.92rem !important;
+  letter-spacing: 0.08em !important;
+  color: var(--s3d-text) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+#home-worlds-experience .ea-marquee-track span.m-sep {
+  color: var(--s3d-accent) !important;
+}
+
+/* ---------- SECTION 2: SIX FLAGSHIP WORLDS (Level 1 Raised 3D Cards) ---------- */
+#home-worlds-experience .split-worlds-band {
+  background: transparent !important;
+  padding: 78px 0 !important;
+}
+#home-worlds-experience .sw-band-head h2 {
+  font-family: var(--s3d-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--s3d-text) !important;
+  text-shadow: 0 1px 0 #fff, 0 3px 0 #c6c3bc, 0 9px 12px #6e695f45 !important;
+  position: relative;
+  z-index: 1;
+}
+#home-worlds-experience .sw-band-head p {
+  color: var(--s3d-muted) !important;
+  font-size: 0.96rem !important;
+}
+#home-worlds-experience .sw-band-head .mono {
+  color: var(--s3d-accent) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+}
+
+#home-worlds-experience .split-cards-grid {
+  gap: 28px !important;
+}
+
+#home-worlds-experience .split-world-card {
+  position: relative;
+  background: radial-gradient(240px circle at var(--mx, 15%) var(--my, 0%), #fff, #fff0 70%), var(--s3d-face) !important;
+  color: var(--s3d-text) !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  border-radius: 22px !important;
+  box-shadow: var(--s3d-l1-shadow) !important;
+  padding: 24px !important;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  overflow: hidden;
+}
+#home-worlds-experience .split-world-card > * {
+  position: relative;
+  z-index: 1;
+}
+#home-worlds-experience .split-world-card h3,
+#home-worlds-experience .split-world-card strong {
+  color: var(--s3d-text) !important;
+  font-family: var(--s3d-font) !important;
+  text-shadow: 0 1.5px 0 #fff;
+}
+#home-worlds-experience .split-world-card p {
+  color: var(--s3d-muted) !important;
+}
+#home-worlds-experience .split-world-card .swc-live-art {
+  background: var(--s3d-well) !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+  color: var(--s3d-text) !important;
+  border: none !important;
+}
+#home-worlds-experience .split-world-card .swc-live-art span {
+  color: var(--s3d-text) !important;
+  border-color: var(--s3d-accent) !important;
+}
+#home-worlds-experience .split-world-card .swc-live-art span[style*="font-weight:700"],
+#home-worlds-experience .split-world-card .swc-live-art span[style*="dashed"] {
+  color: var(--s3d-accent) !important;
+}
+#home-worlds-experience .split-world-card .swc-bars i {
+  background: var(--s3d-tube) !important;
+  box-shadow: 0 2px 4px rgba(12, 75, 168, 0.35);
+}
+#home-worlds-experience .split-world-card .swc-pill,
+#home-worlds-experience .split-world-card button,
+#home-worlds-experience .split-world-card .swc-cta {
+  background: var(--s3d-face) !important;
+  color: var(--s3d-text) !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  border-radius: 999px !important;
+  padding: 9px 16px !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--s3d-l2-shadow) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+#home-worlds-experience .split-world-card button:hover,
+#home-worlds-experience .split-world-card .swc-cta:hover {
+  transform: translateY(-2px) !important;
+  color: var(--s3d-accent) !important;
+}
+#home-worlds-experience .split-world-card button:active,
+#home-worlds-experience .split-world-card .swc-cta:active {
+  transform: translateY(4px) !important;
+  box-shadow: var(--s3d-l2-press-shadow) !important;
+}
+
+/* ---------- SECTION 3: INTERACTIVE LIVE NLE TIMELINE DECK ---------- */
+#home-worlds-experience .cravings-kinetic-band {
+  background: transparent !important;
+  color: var(--s3d-text) !important;
+  padding: 78px 4vw !important;
+}
+#home-worlds-experience .cravings-kicker {
+  color: var(--s3d-accent) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+}
+#home-worlds-experience .cravings-headline {
+  font-family: var(--s3d-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--s3d-text) !important;
+  text-shadow: 0 1px 0 #fff, 0 3px 0 #c6c3bc, 0 9px 12px #6e695f45 !important;
+}
+#home-worlds-experience .cravings-sub {
+  color: var(--s3d-muted) !important;
+}
+#home-worlds-experience .stretch-bar-wrap {
+  color: var(--s3d-muted) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 600 !important;
+}
+#home-worlds-experience .stretch-track {
+  background: var(--s3d-well) !important;
+  height: 18px !important;
+  border-radius: 999px !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+  padding: 3px !important;
+  overflow: hidden;
+}
+#home-worlds-experience .stretch-fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: var(--s3d-tube) !important;
+  box-shadow: 0 3px 5px #0c4ba866, inset 0 1px 1px #fff !important;
+}
+
+/* Raised Level 1 NLE Timeline Deck Card */
+#home-worlds-experience .live-nle-deck {
+  position: relative;
+  background: radial-gradient(240px circle at var(--mx, 15%) var(--my, 0%), #fff, #fff0 70%), var(--s3d-face) !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  border-radius: 22px !important;
+  box-shadow: var(--s3d-l1-shadow) !important;
+  color: var(--s3d-text) !important;
+  padding: 22px !important;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#home-worlds-experience .nle-deck-top {
+  color: var(--s3d-muted) !important;
+  border-bottom: 1px solid #c2bfb8 !important;
+  box-shadow: 0 1.5px 0 #fff;
+  padding-bottom: 12px !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 600 !important;
+}
+#home-worlds-experience .nle-deck-tracks {
+  background: var(--s3d-well) !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+  margin: 16px 0 !important;
+}
+#home-worlds-experience .nle-track-row {
+  background: var(--s3d-face) !important;
+  border: 1px solid #fff !important;
+  border-radius: 13px !important;
+  padding: 7px 10px !important;
+  box-shadow: var(--s3d-row-shadow) !important;
+  transition: transform 0.15s ease !important;
+}
+#home-worlds-experience .nle-track-row:hover {
+  transform: translateY(-2px) !important;
+}
+#home-worlds-experience .nle-track-lbl {
+  color: var(--s3d-text) !important;
+  font-weight: 700 !important;
+}
+#home-worlds-experience .nle-clip {
+  background: var(--s3d-tube) !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 3px 5px rgba(12, 75, 168, 0.35) !important;
+}
+#home-worlds-experience .nle-playhead {
+  background: var(--s3d-accent) !important;
+  box-shadow: 0 0 10px rgba(26, 115, 232, 0.65) !important;
+}
+#home-worlds-experience .nle-deck-foot {
+  border-top: 1px solid #c2bfb8 !important;
+  box-shadow: inset 0 1.5px 0 #fff;
+  padding-top: 14px !important;
+}
+
+/* ---------- SECTION 4: ALL 25 TOOLS UNLOCKER ---------- */
+#home-worlds-experience .editorial-unlock-band {
+  background: transparent !important;
+  color: var(--s3d-text) !important;
+  padding: 72px 4vw 100px !important;
+}
+#home-worlds-experience .eu-kicker-sm {
+  color: var(--s3d-muted) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 600 !important;
+}
+#home-worlds-experience .eu-kicker-red {
+  color: var(--s3d-accent) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+}
+#home-worlds-experience .eu-giant {
+  font-family: var(--s3d-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--s3d-text) !important;
+  text-shadow: 0 1px 0 #fff, 0 3px 0 #c6c3bc, 0 9px 12px #6e695f45 !important;
+}
+
+/* Step Indicator Wells + Glossy Tube Active Bars */
+#home-worlds-experience .eu-step-bars {
+  gap: 10px !important;
+}
+#home-worlds-experience .eu-step-bar {
+  height: 16px !important;
+  border-radius: 999px !important;
+  background: var(--s3d-well) !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+  border: none !important;
+}
+#home-worlds-experience .eu-step-bar.active {
+  background: var(--s3d-tube) !important;
+  box-shadow: inset 0 1px 1px #fff, 0 4px 7px #0c4ba866 !important;
+}
+
+/* Separate Raised Soft 3D Cards for Every Tool Block in Section 4 */
+#home-worlds-experience .ugb-head {
+  border-bottom: 1px solid #c2bfb8 !important;
+  box-shadow: 0 1.5px 0 #fff;
+  padding-bottom: 12px !important;
+  margin-bottom: 22px !important;
+}
+#home-worlds-experience .ugb-title {
+  color: var(--s3d-text) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1.5px 0 #fff;
+}
+#home-worlds-experience .ugb-count {
+  color: var(--s3d-accent) !important;
+  background: var(--s3d-well) !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+}
+#home-worlds-experience .unlock-tools-grid {
+  gap: 24px !important;
+}
+#home-worlds-experience .unlock-tool-card {
+  position: relative;
+  background: radial-gradient(240px circle at var(--mx, 15%) var(--my, 0%), #fff, #fff0 70%), var(--s3d-face) !important;
+  color: var(--s3d-text) !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  border-radius: 22px !important;
+  box-shadow: var(--s3d-l1-shadow) !important;
+  padding: 20px !important;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+#home-worlds-experience .unlock-tool-card > * {
+  position: relative;
+  z-index: 1;
+}
+#home-worlds-experience .unlock-tool-card:hover {
+  transform: translateY(-2px) perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+}
+#home-worlds-experience .unlock-tool-card:active {
+  transform: translateY(3px) !important;
+  box-shadow: var(--s3d-l2-press-shadow) !important;
+}
+#home-worlds-experience .unlock-tool-card .utc-ico {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  background: var(--s3d-face) !important;
+  color: var(--s3d-accent) !important;
+  border: 1.5px solid !important;
+  border-color: #fff #ffffffa0 #cbc9c3 #fff !important;
+  box-shadow: inset 0 2px 0 #fff, 0 4px 0 #b6b3ab, 0 8px 9px #5f5a505c !important;
+  display: grid;
+  place-items: center;
+}
+#home-worlds-experience .unlock-tool-card .utc-badge {
+  background: var(--s3d-well) !important;
+  color: var(--s3d-accent) !important;
+  border-radius: 999px !important;
+  padding: 5px 10px !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+  box-shadow: var(--s3d-l3-shadow) !important;
+}
+#home-worlds-experience .unlock-tool-card strong {
+  color: var(--s3d-text) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 0 #fff;
+}
+#home-worlds-experience .unlock-tool-card small {
+  color: var(--s3d-muted) !important;
+  font-family: var(--s3d-font) !important;
+}
+#home-worlds-experience .unlock-tool-card .utc-open {
+  color: var(--s3d-accent) !important;
+  font-family: var(--s3d-font) !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE (Single Column + Tighter Shadows at <= 900px / 390px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  :root {
+    --x: 4px;
+    --y: 5px;
+    --s3d-l1-shadow:
+      inset 0 2px 0 #fff,
+      inset 0 -3px 6px #8a857a26,
+      0 2px 0 #d2d0ca,
+      0 4px 0 #c4c1ba,
+      4px 12px 18px #5f5a5059,
+      -4px -6px 12px #fff;
+    --s3d-l2-shadow:
+      inset 0 1.5px 1px #fff,
+      inset 0 -2px 4px #7a766c33,
+      0 3px 0 #bab7af,
+      4px 8px 12px #5f5a5050;
+  }
+
+  .world-navbar {
+    top: 10px !important;
+    padding: 6px 8px 6px 10px !important;
+    gap: 6px !important;
+    border-radius: 20px !important;
+  }
+  .wnav-links {
+    display: none !important;
+  }
+  .wnav-cta-ghost {
+    padding: 6px 9px !important;
+    font-size: 0.70rem !important;
+  }
+  .wnav-cta-red {
+    padding: 7px 11px !important;
+    font-size: 0.70rem !important;
+  }
+
+  #home-worlds-experience .hero-world-stage {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 88px 16px 36px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 18px !important;
+    overflow: visible !important;
+  }
+  #home-worlds-experience .hero-kicker-center,
+  #home-worlds-experience .hero-giant-title,
+  #home-worlds-experience .hero-centerpiece-orb,
+  #home-worlds-experience .hero-hud-left,
+  #home-worlds-experience .hero-hud-right,
+  #home-worlds-experience .hero-scroll-cue {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+  }
+  #home-worlds-experience .hero-giant-title {
+    font-size: clamp(2.4rem, 12vw, 3.6rem) !important;
+    width: 100% !important;
+  }
+  #home-worlds-experience .hero-float-chip {
+    display: none !important;
+  }
+  #home-worlds-experience .hero-centerpiece-orb {
+    width: 220px !important;
+    height: 220px !important;
+    padding: 12px !important;
+  }
+  #home-worlds-experience .hero-hud-left,
+  #home-worlds-experience .hero-hud-right {
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: flex-start !important;
+  }
+  #home-worlds-experience .hero-specs-list {
+    align-items: flex-start !important;
+  }
+
+  #home-worlds-experience .split-cards-grid,
+  #home-worlds-experience .cravings-inner,
+  #home-worlds-experience .unlock-tools-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #home-worlds-experience .cravings-inner > *,
+  #home-worlds-experience .live-nle-deck {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  #home-worlds-experience .cravings-headline {
+    font-size: clamp(2rem, 9.5vw, 3rem) !important;
+    word-break: break-word;
+  }
+  #home-worlds-experience .nle-deck-top {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    font-size: 0.68rem !important;
+  }
+  #home-worlds-experience .nle-deck-tracks {
+    overflow-x: auto !important;
+  }
+  #home-worlds-experience .nle-track-row {
+    min-width: 0 !important;
+    font-size: 0.64rem !important;
+  }
+  #home-worlds-experience .nle-clip {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 0.60rem !important;
+  }
+  #home-worlds-experience .nle-deck-foot {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .scroll-tc-hud {
+    display: none !important;
+  }
+  #home-worlds-experience .split-worlds-band,
+  #home-worlds-experience .cravings-kinetic-band,
+  #home-worlds-experience .editorial-unlock-band {
+    padding: 44px 16px !important;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

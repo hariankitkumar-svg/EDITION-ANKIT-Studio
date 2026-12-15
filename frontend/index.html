@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="atelier">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDITION ANKIT — Different Tools. Different Worlds.</title>
+  <meta name="description" content="EDITION ANKIT: Blockbuster AI Video Editing Studio — 7-Step Reel Recreate, AI Subtitle & SRT Pro, 1,078 Pro Plugin Effects, Neural Vocal AI, Photoshop Thumbnail Studio, KB/MB Resizer, Song Finder & Deep Vision SEO." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 46'%3E%3Crect x='1.5' y='1.5' width='61' height='43' rx='8' fill='%230A0A0B'/%3E%3Cpath d='M9 15V9H16M55 15V9H48M9 31V37H16M55 31V37H48' stroke='%23FFFFFF' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M18 30V16H28.5M18 23H26.5M18 30H28.5' stroke='%23FFFFFF' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33.5 30L39.5 16L45.5 30M35.8 25.5H43.2' stroke='%23FFFFFF' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50.5' cy='14.5' r='3.6' fill='%23E11D2E'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css?v=w5" />
+  <link rel="stylesheet" href="/css/worlds.css?v=w6" />
+  <link rel="stylesheet" href="/css/deep-neumorph.css?v=dn12" />
+</head>
+<body>
+  <!-- ==================== 5-SEC MULTILINGUAL SMOOTH-CURVE PRELOADER ==================== -->
+  <div id="ea-preloader" class="ea-preloader" role="dialog" aria-label="EDITION ANKIT Welcome Loader">
+    <div class="preloader-inner">
+      <div class="preloader-top mono">
+        <span class="preloader-brand">EDITION ANKIT · DIFFERENT TOOLS. DIFFERENT WORLDS.</span>
+        <span class="preloader-skip">CLICK ANYWHERE TO SKIP →</span>
+      </div>
+      <div class="preloader-center">
+        <span class="preloader-dot" aria-hidden="true"></span>
+        <div class="preloader-word" id="preloader-word">Hello</div>
+      </div>
+      <div class="preloader-bottom mono">
+        <span class="preloader-sub" id="preloader-lang-tag">ENGLISH · INITIALIZING 25 STUDIO WORLDS &amp; 1,078 FX</span>
+        <span class="preloader-pct" id="preloader-pct">00%</span>
+      </div>
+      <div class="preloader-bar-track"><div class="preloader-bar-fill" id="preloader-bar-fill"></div></div>
+    </div>
+    <svg class="preloader-curve" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
+      <path id="preloader-curve-coral" d="M0,0 L1440,0 L1440,26 Q720,38 0,26 Z" fill="#FD7979" />
+      <path id="preloader-curve-path" d="M0,0 L1440,0 L1440,12 Q720,12 0,12 Z" fill="#E6E5E0" />
+    </svg>
+  </div>
+
+  <!-- Antigravity Zero-Gravity Magnetic Interactive Background Field -->
+  <canvas id="cursor-wave-canvas" aria-hidden="true"></canvas>
+  <canvas id="webgl-stage" aria-hidden="true"></canvas>
+
+  <!-- ==================== BESPOKE PROFESSIONAL LOGO + FLOATING DARK PILL NAVBAR ==================== -->
+  <header class="world-navbar" role="banner">
+    <div class="wnav-brand" id="wnav-brand-home" role="button" tabindex="0" aria-label="Edition Ankit Home">
+      <span class="wnav-logo-mark" aria-hidden="true">
+        <svg width="32" height="24" viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.5" y="1.5" width="61" height="43" rx="8" fill="#16151A" stroke="rgba(255,255,255,0.22)" stroke-width="1.8"/>
+          <path d="M9 15V9H16M55 15V9H48M9 31V37H16M55 31V37H48" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M18 30V16H28.5M18 23H26.5M18 30H28.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M33.5 30L39.5 16L45.5 30M35.8 25.5H43.2" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50.5" cy="14.5" r="3.4" fill="#E11D2E"/>
+        </svg>
+      </span>
+      <span class="wnav-wordmark"><strong>EDITION</strong><i></i><span>ANKIT</span></span>
+    </div>
+
+    <nav class="wnav-links" aria-label="Studio Pages">
+      <button type="button" class="wnav-link active" data-nav-page="home">Worlds</button>
+      <button type="button" class="wnav-link" data-nav-page="lab">Live Lab</button>
+      <button type="button" class="wnav-link" data-nav-page="showcase">Showcase</button>
+      <button type="button" class="wnav-link" data-nav-page="workflows">Workflows</button>
+      <button type="button" class="wnav-link" data-open-tool="reel_recreate">Reel Clone</button>
+      <button type="button" class="wnav-link" data-open-tool="srt_studio">SRT Pro</button>
+    </nav>
+
+    <div class="wnav-cta-group">
+      <div class="editor-detected-pill mono hidden" id="ae-detected-pill" title="Adobe After Effects Linked" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#FFFFFF;">
+        <span class="pulse-rec"></span><span>Ae 24</span>
+      </div>
+      <button type="button" class="wnav-cta-ghost" id="btn-open-cmdk" title="Quick Search Any Tool (Ctrl+K)">⌘K</button>
+      <button type="button" class="wnav-cta-ghost" id="btn-toggle-chat">✦ Free AI</button>
+      <button type="button" class="wnav-cta-red" data-nav-page="tools">ALL 25 TOOLS</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       PAGE 1: FULL-BLEED SCROLLABLE MULTI-WORLD HOME (#home)
+       ========================================================================= -->
+  <div id="home-worlds-experience" class="ea-page-view active-page">
+    <!-- VIEWPORT-LOCKED 100VH 6-WORLD SPINNING CINEMA LENS HERO -->
+    <section class="hero-world-stage" id="hero-world-stage" aria-label="Featured Studio Worlds">
+      <div class="hero-kicker-center" id="hero-kicker">THE ORIGINAL CLONING ENGINE.</div>
+      <h1 class="hero-giant-title" id="hero-giant-title">REEL CLONE</h1>
+
+      <span class="hero-float-chip hfc-1" id="hfc-1">7-STEP AUTO CLONE</span>
+      <span class="hero-float-chip hfc-2" id="hfc-2">AE · PR · RESOLVE</span>
+      <span class="hero-float-chip hfc-3" id="hfc-3">124 BPM SYNC</span>
+
+      <!-- Giant Rotating Machined Cinema Prime Lens Centerpiece -->
+      <div class="hero-centerpiece-orb" id="hero-centerpiece-orb" title="Click to spin into the next Studio World">
+        <div class="hero-disc-ring" aria-hidden="true"></div>
+        <div class="cinema-lens-assembly" id="hero-centerpiece-disc">
+          <svg class="cinema-lens-svg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="lensMetalOuter" cx="38%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#3E3E45"/>
+                <stop offset="48%" stop-color="#19191D"/>
+                <stop offset="86%" stop-color="#0C0C0F"/>
+                <stop offset="100%" stop-color="#28282E"/>
+              </radialGradient>
+              <radialGradient id="lensBezelInner" cx="42%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#2A2A30"/>
+                <stop offset="65%" stop-color="#111115"/>
+                <stop offset="100%" stop-color="#050507"/>
+              </radialGradient>
+              <radialGradient id="lensGlassCore" cx="36%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+                <stop offset="22%" stop-color="var(--lens-coat-1, #E11D2E)" stop-opacity="0.54"/>
+                <stop offset="56%" stop-color="var(--lens-coat-2, #1E1B4B)" stop-opacity="0.88"/>
+                <stop offset="86%" stop-color="#06060A" stop-opacity="0.98"/>
+                <stop offset="100%" stop-color="#020204"/>
+              </radialGradient>
+              <radialGradient id="lensIrisHole" cx="42%" cy="38%" r="65%">
+                <stop offset="0%" stop-color="var(--lens-coat-1, #E11D2E)" stop-opacity="0.45"/>
+                <stop offset="45%" stop-color="#090910" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#020204"/>
+              </radialGradient>
+              <linearGradient id="lensGlareStreak" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+                <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+              <path id="lensTextArcTop" d="M 88,260 A 172,172 0 1,1 432,260" fill="none"/>
+              <path id="lensTextArcBot" d="M 432,260 A 172,172 0 1,1 88,260" fill="none"/>
+            </defs>
+            <circle cx="260" cy="260" r="252" fill="url(#lensMetalOuter)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+            <circle cx="260" cy="260" r="238" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="11" stroke-dasharray="3 6.5"/>
+            <circle cx="260" cy="260" r="222" fill="none" stroke="rgba(0,0,0,0.85)" stroke-width="4"/>
+            <circle cx="260" cy="260" r="218" fill="url(#lensBezelInner)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="204" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.2" stroke-dasharray="1.5 14"/>
+            <circle cx="260" cy="54" r="4.5" fill="var(--lens-coat-1, #E11D2E)"/>
+            <text fill="rgba(255,255,255,0.78)" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" letter-spacing="4.5">
+              <textPath href="#lensTextArcTop" startOffset="50%" text-anchor="middle">EDITION ANKIT · ANAMORPHIC 50MM T1.4</textPath>
+            </text>
+            <text fill="rgba(255,255,255,0.46)" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="500" letter-spacing="5">
+              <textPath href="#lensTextArcBot" startOffset="50%" text-anchor="middle">1.4 · 2.0 · 2.8 · 4 · 5.6 · 8 · 11 · 16 · ∞</textPath>
+            </text>
+            <circle cx="260" cy="260" r="154" fill="#0B0B0E" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="144" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <circle cx="260" cy="260" r="134" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <circle cx="260" cy="260" r="126" fill="url(#lensGlassCore)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+            <g class="lens-iris-blades" transform-origin="260 260">
+              <polygon points="260,152 320,175 294,220 226,220" fill="#101014" stroke="rgba(255,255,255,0.12)" stroke-width="1" transform="rotate(0 260 260)"/>
+              <polygon points="260,152 320,175 294,220 226,220" fill="#141419" stroke="rgba(255,255,255,0.12)" stroke-width="1" transform="rotate(45 260 260)"/>
+              <polygon points="260,152 320,175 294,220 226,220" fill="#0F0F13" stroke="rgba(255,255,255,0.12)" stroke-width="1" transform="rotate(90 260 260)"/>
+              <polygon points="260,152 320,175 294,220 226,220" fill="#15151B" stroke="rgba(255,255,255,0.12)" stroke-width="1" transform="rotate(135 260 260)"/>
+              <polygon points="260,152 320,175 294,220 226,220" fill="#101014" stroke="rgba(255,255,255,0.12)" stroke-width="1" transform="rotate(180 260 260)"/>
+              <polygon points="260,152 320,175 294,220 226,220" fill="#141419" stroke="rgba(255,255,255,0.12)" stroke-width="1" transform="rotate(225 260 260)"/>
+              <polygon points="260,152 320,175 294,220 226,220" fill="#0F0F13" stroke="rgba(255,255,255,0.12)" stroke-width="1" transform="rotate(270 260 260)"/>
+              <polygon points="260,152 320,175 294,220 226,220" fill="#15151B" stroke="rgba(255,255,255,0.12)" stroke-width="1" transform="rotate(315 260 260)"/>
+            </g>
+            <circle cx="260" cy="260" r="64" fill="url(#lensIrisHole)" stroke="rgba(255,255,255,0.20)" stroke-width="1.2"/>
+            <circle cx="260" cy="260" r="34" fill="#040407" stroke="var(--lens-coat-1, #E11D2E)" stroke-opacity="0.45" stroke-width="1.5"/>
+            <ellipse cx="212" cy="204" rx="46" ry="20" transform="rotate(-34 212 204)" fill="url(#lensGlareStreak)"/>
+            <ellipse cx="308" cy="312" rx="22" ry="9" transform="rotate(-34 308 312)" fill="var(--lens-coat-1, #E11D2E)" opacity="0.45"/>
+            <circle cx="232" cy="222" r="7" fill="#FFFFFF" opacity="0.65"/>
+            <line x1="152" y1="260" x2="368" y2="260" stroke="var(--lens-coat-1, #E11D2E)" stroke-width="1.4" stroke-opacity="0.42"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-hud-left">
+        <div class="hero-idx-row"><span class="hero-idx-big" id="hero-idx-big">01</span><span class="hero-idx-tot">/ 06</span></div>
+        <div class="hero-sub-name" id="hero-sub-name">7-STEP REEL RECREATE</div>
+        <p class="hero-desc" id="hero-desc">Paste any Instagram, YouTube, or Facebook Reel link. Auto-splits cuts, isolates vocals/music &amp; exports straight to After Effects.</p>
+        <div class="hero-nav-btns">
+          <button type="button" class="hero-circle-btn" id="btn-hero-prev" title="Previous World">←</button>
+          <button type="button" class="hero-circle-btn" id="btn-hero-next" title="Next World">→</button>
+          <button type="button" class="hero-launch-btn" id="btn-hero-launch-tool" data-launch-world="reel_recreate">OPEN TOOL PAGE →</button>
+        </div>
+      </div>
+
+      <div class="hero-hud-right">
+        <div class="hero-world-dots" id="hero-world-dots"></div>
+        <ul class="hero-specs-list" id="hero-specs-list"></ul>
+      </div>
+
+      <div class="hero-scroll-cue">↓ SCROLL TO EXPLORE WORLDS &amp; UNLOCK ALL 25 TOOLS</div>
+    </section>
+
+    <!-- KINETIC MARQUEE TICKER -->
+    <div class="ea-marquee-band" aria-hidden="true">
+      <div class="ea-marquee-track">
+        <span>REEL CLONE</span><span class="m-sep">✦</span><span>1,078 PRO FX VAULT</span><span class="m-sep">✦</span><span>HINGLISH SRT PRO</span><span class="m-sep">✦</span><span>UVR KIM_VOCAL_2 AI</span><span class="m-sep">✦</span><span>1,961 GOOGLE FONTS PS STUDIO</span><span class="m-sep">✦</span><span>NATIVE AFTER EFFECTS .AEP</span><span class="m-sep">✦</span><span>VIT-GPT2 VISION SEO</span><span class="m-sep">✦</span>
+        <span>REEL CLONE</span><span class="m-sep">✦</span><span>1,078 PRO FX VAULT</span><span class="m-sep">✦</span><span>HINGLISH SRT PRO</span><span class="m-sep">✦</span><span>UVR KIM_VOCAL_2 AI</span><span class="m-sep">✦</span><span>1,961 GOOGLE FONTS PS STUDIO</span><span class="m-sep">✦</span><span>NATIVE AFTER EFFECTS .AEP</span><span class="m-sep">✦</span><span>VIT-GPT2 VISION SEO</span><span class="m-sep">✦</span>
+      </div>
+    </div>
+
+    <!-- SECTION 2: LIVE MOTION-UI SPLIT-WORLD CARDS (ZERO AI PHOTOS!) -->
+    <section class="split-worlds-band" aria-label="Flagship Studio Worlds">
+      <div class="sw-band-head">
+        <div>
+          <div class="mono" style="font-size:0.72rem; letter-spacing:0.18em; color:#E11D2E; margin-bottom:8px;">DIFFERENT TOOLS. DIFFERENT WORLDS.</div>
+          <h2>SIX FLAGSHIP WORLDS.<br/>ONE ENGINE.</h2>
+        </div>
+        <p>Every flagship tool opens into its own dedicated full-screen workspace, powered by our 10,000-concurrency local Python + FFmpeg + Neural ONNX engine.</p>
+      </div>
+      <div class="split-cards-grid" id="split-cards-grid"></div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE LIVE NLE TIMELINE DECK (f_06 STYLE — ZERO AI PHOTOS!) -->
+    <section class="cravings-kinetic-band" id="cravings-section" aria-label="Studio Craft Showcase">
+      <div class="cravings-inner">
+        <div>
+          <div class="cravings-kicker">THE EXPERIENCE</div>
+          <h2 class="cravings-headline">THIS IS<br/>WHAT<br/>EDITING<br/>LOOKS LIKE.</h2>
+          <p class="cravings-sub">Scroll to scrub the live multi-track timeline — or jump into our interactive <strong>Live FX Lab</strong>, <strong>Engine Telemetry Showcase</strong>, and <strong>Creator Workflows</strong>.</p>
+          <div class="stretch-bar-wrap">
+            <span>SCRUB</span>
+            <div class="stretch-track"><div class="stretch-fill" id="cravings-stretch-fill"></div></div>
+            <span>4K · 60FPS</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:22px;">
+            <button type="button" class="wnav-cta-red" data-nav-page="lab">OPEN LIVE FX LAB →</button>
+            <button type="button" class="wnav-cta-ghost" data-nav-page="workflows">CREATOR WORKFLOWS</button>
+          </div>
+        </div>
+
+        <div class="live-nle-deck">
+          <div class="nle-deck-top">
+            <span>COMP: EDITION_ANKIT_MASTER.AEP</span>
+            <span>1080×1920 · 30FPS · 124 BPM</span>
+          </div>
+          <div class="nle-deck-tracks">
+            <div class="nle-playhead" id="live-nle-playhead"></div>
+            <div class="nle-track-row">
+              <span class="nle-track-lbl">SRT</span>
+              <span class="nle-clip" style="flex:1.2;background:#E11D2E;">TOH FINALLY</span>
+              <span class="nle-clip" style="flex:1.5;background:#B91C1C;">GUYS DEKHO</span>
+              <span class="nle-clip" style="flex:1.3;background:#E11D2E;">NEXT LEVEL</span>
+            </div>
+            <div class="nle-track-row">
+              <span class="nle-track-lbl">FX</span>
+              <span class="nle-clip" style="flex:2;background:#6D28D9;">S_GLOW + HALATION</span>
+              <span class="nle-clip" style="flex:2;background:#B45309;">33³ FILM LUT</span>
+            </div>
+            <div class="nle-track-row">
+              <span class="nle-track-lbl">VID</span>
+              <span class="nle-clip" style="flex:1;background:#27272A;">CUT 01</span>
+              <span class="nle-clip" style="flex:1.3;background:#3F3F46;">CUT 02 (ZOOM)</span>
+              <span class="nle-clip" style="flex:1.7;background:#27272A;">CUT 03 (HERO)</span>
+            </div>
+            <div class="nle-track-row">
+              <span class="nle-track-lbl">VOC</span>
+              <span class="nle-clip" style="flex:4;background:#047857;">KIM_VOCAL_2 ISOLATED STEMS · 0.0 dB</span>
+            </div>
+          </div>
+          <div class="nle-deck-foot">
+            <button type="button" class="wnav-cta-ghost" data-open-tool="reel_recreate">Launch Reel Clone</button>
+            <button type="button" class="wnav-cta-ghost" data-open-tool="srt_studio">Launch SRT Pro</button>
+            <button type="button" class="wnav-cta-ghost" data-nav-page="showcase">Live Telemetry →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WARM EDITORIAL CREAM — PROGRESSIVE 25-TOOL SCROLL UNLOCK -->
+    <section class="editorial-unlock-band" id="unlock-all-section" aria-label="Unlock All 25 Dedicated Tool Pages">
+      <div class="eu-inner">
+        <div class="eu-kicker-sm">COMPLETE STUDIO VAULT</div>
+        <div class="eu-kicker-red">GOOD EDITS TAKE GREAT TOOLS.</div>
+        <div class="eu-progress-head">
+          <h2 class="eu-giant">ALL 25 DEDICATED<br/>TOOL PAGES.</h2>
+          <div class="eu-step-bars" aria-hidden="true">
+            <span class="eu-step-bar active"></span><span class="eu-step-bar"></span><span class="eu-step-bar"></span><span class="eu-step-bar"></span><span class="eu-step-bar"></span>
+          </div>
+        </div>
+        <div id="unlock-all-tools-host"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       PAGE 2: INTERACTIVE 60FPS LIVE FX & CAPTION LAB (#page/lab)
+       ========================================================================= -->
+  <section id="page-lab" class="ea-page-view subpage-shell subpage-dark">
+    <div class="subpage-inner">
+      <div class="subpage-hero">
+        <div>
+          <div class="mono" style="font-size:0.72rem;letter-spacing:0.18em;color:#E11D2E;">INTERACTIVE REAL-TIME PLAYGROUND</div>
+          <h1>LIVE FX &amp; CAPTION LAB.</h1>
+        </div>
+        <p>Test real-time chromatic aberration, optical glow, film grain, color hue &amp; Hinglish poster typography live at 60fps right in your browser before launching full 4K renders.</p>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-canvas-card">
+          <canvas id="live-lab-canvas"></canvas>
+        </div>
+        <div class="lab-controls-card">
+          <div class="mono" style="font-size:0.72rem;color:#DCE8A8;font-weight:700;">LIVE SHADER &amp; TYPOGRAPHY CONTROLS</div>
+          <input type="text" id="lab-title-in" class="tk-text-input" style="background:#0B0A0E;color:#FFF;border-color:rgba(255,255,255,0.18);" value="EDITION ANKIT" placeholder="Type any Hinglish / English headline..." />
+          <div class="lab-preset-row">
+            <button type="button" class="lab-preset-btn active" data-lab-preset="crimson">Crimson</button>
+            <button type="button" class="lab-preset-btn" data-lab-preset="emerald">Emerald</button>
+            <button type="button" class="lab-preset-btn" data-lab-preset="gold">Champagne</button>
+            <button type="button" class="lab-preset-btn" data-lab-preset="cyber">Ultraviolet</button>
+          </div>
+          <label class="lab-slider"><span>OPTICAL GLOW</span><input type="range" id="lab-glow" min="0" max="1" step="0.05" value="0.65" /></label>
+          <label class="lab-slider"><span>CHROMATIC ABERRATION</span><input type="range" id="lab-chroma" min="0" max="1" step="0.05" value="0.45" /></label>
+          <label class="lab-slider"><span>35MM FILM GRAIN</span><input type="range" id="lab-grain" min="0" max="1" step="0.05" value="0.25" /></label>
+          <label class="lab-slider"><span>COLOR HUE</span><input type="range" id="lab-hue" min="0" max="360" step="2" value="350" /></label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" class="wnav-cta-red" data-open-tool="effects_vault">Apply Real 1,078 FX →</button>
+            <button type="button" class="wnav-cta-ghost" data-open-tool="thumbnail">Open PS Studio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 3: SHOWCASE & LIVE ENGINE TELEMETRY (#page/showcase)
+       ========================================================================= -->
+  <section id="page-showcase" class="ea-page-view subpage-shell subpage-dark">
+    <div class="subpage-inner">
+      <div class="subpage-hero">
+        <div>
+          <div class="mono" style="font-size:0.72rem;letter-spacing:0.18em;color:#DCE8A8;">REAL-TIME STUDIO ARCHITECTURE</div>
+          <h1>ENGINE SHOWCASE &amp; NLE MATRIX.</h1>
+        </div>
+        <p>Live local telemetry straight from our FastAPI high-concurrency backend, 4 offline neural ONNX models, and native project exporters for every major editing software.</p>
+      </div>
+      <div class="telemetry-grid">
+        <div class="tel-card"><span class="tel-val" id="tel-engine-status">OK</span><span class="tel-lbl">LIVE ENGINE STATUS</span></div>
+        <div class="tel-card"><span class="tel-val" id="tel-fx-count">1,078</span><span class="tel-lbl">PRO EFFECTS &amp; SHADERS</span></div>
+        <div class="tel-card"><span class="tel-val">1,961</span><span class="tel-lbl">LIVE GOOGLE FONTS IN PS</span></div>
+        <div class="tel-card"><span class="tel-val">10,000</span><span class="tel-lbl">CONCURRENT REQUEST CAP</span></div>
+      </div>
+      <div class="nle-matrix-grid">
+        <div class="nle-card"><strong>ADOBE AFTER EFFECTS</strong><p style="margin:0;opacity:0.75;font-size:0.86rem;">1-Click native launcher builds real binary <code>.AEP</code> with video cuts, isolated stems &amp; animated SRT text layers.</p><button type="button" class="wnav-cta-ghost" style="align-self:flex-start;margin-top:8px;" data-open-tool="srt_studio">Try SRT → AE .AEP</button></div>
+        <div class="nle-card"><strong>PREMIERE PRO &amp; RESOLVE</strong><p style="margin:0;opacity:0.75;font-size:0.86rem;">Strict XMEML v5 (<code>.XML</code>), DaVinci <code>.FCPXML</code>, 33³ <code>.CUBE</code> LUTs, beat markers &amp; synced <code>.SRT</code> captions.</p><button type="button" class="wnav-cta-ghost" style="align-self:flex-start;margin-top:8px;" data-open-tool="reel_recreate">Open Reel Clone</button></div>
+        <div class="nle-card"><strong>4 LOCAL NEURAL AI MODELS</strong><p style="margin:0;opacity:0.75;font-size:0.86rem;"><code>Kim_Vocal_2</code> MDX-Net, <code>ViT-GPT2</code> Vision, <code>Whisper-Tiny</code> Speech &amp; <code>U2-Net</code> Matting — 100% private &amp; offline.</p><button type="button" class="wnav-cta-ghost" style="align-self:flex-start;margin-top:8px;" data-open-tool="social_seo">Test Deep Vision AI</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 4: CREATOR WORKFLOWS & 1-CLICK RECIPES (#page/workflows)
+       ========================================================================= -->
+  <section id="page-workflows" class="ea-page-view subpage-shell subpage-cream">
+    <div class="subpage-inner">
+      <div class="subpage-hero">
+        <div>
+          <div class="mono" style="font-size:0.72rem;letter-spacing:0.18em;color:#C91A2B;">LINKED CROSS-TOOL PIPELINES</div>
+          <h1>CREATOR WORKFLOWS.</h1>
+        </div>
+        <p>Every tool shares one live Cross-Tool Pipeline Bus. Pick a creator recipe below to chain multiple tools without exporting intermediate files.</p>
+      </div>
+      <div class="workflow-cards-grid">
+        <div class="workflow-card">
+          <div class="mono" style="font-size:0.70rem;color:#C91A2B;font-weight:700;">RECIPE 01 · INSTAGRAM VIRAL</div>
+          <h3 style="margin:0;font-family:var(--font-poster);font-size:2rem;text-transform:uppercase;">CLONE ANY REEL → HINGLISH SRT → VIRAL SEO</h3>
+          <div class="wf-steps-chain"><span class="wf-step-pill">1. Reel Recreate</span><span>→</span><span class="wf-step-pill">2. Hinglish SRT Pro</span><span>→</span><span class="wf-step-pill">3. Deep Vision IG SEO</span></div>
+          <button type="button" class="dtp-back-btn" style="align-self:flex-start;" data-open-tool="reel_recreate">START RECIPE 01 →</button>
+        </div>
+        <div class="workflow-card">
+          <div class="mono" style="font-size:0.70rem;color:#C91A2B;font-weight:700;">RECIPE 02 · YOUTUBE MASTER</div>
+          <h3 style="margin:0;font-family:var(--font-poster);font-size:2rem;text-transform:uppercase;">LONG VIDEO → SHORTS → PS THUMBNAIL + YT SEO</h3>
+          <div class="wf-steps-chain"><span class="wf-step-pill">1. Long to Shorts</span><span>→</span><span class="wf-step-pill">2. PS Pro Thumbnail</span><span>→</span><span class="wf-step-pill">3. YouTube SEO Chapters</span></div>
+          <button type="button" class="dtp-back-btn" style="align-self:flex-start;" data-open-tool="long_to_shorts">START RECIPE 02 →</button>
+        </div>
+        <div class="workflow-card">
+          <div class="mono" style="font-size:0.70rem;color:#C91A2B;font-weight:700;">RECIPE 03 · AUDIO &amp; LYRIC EDIT</div>
+          <h3 style="margin:0;font-family:var(--font-poster);font-size:2rem;text-transform:uppercase;">FIND SONG → ZERO-BLEED VOCALS → AFTER EFFECTS .AEP</h3>
+          <div class="wf-steps-chain"><span class="wf-step-pill">1. Universal Song Finder</span><span>→</span><span class="wf-step-pill">2. Kim_Vocal_2 AI</span><span>→</span><span class="wf-step-pill">3. SRT Pro → AE .AEP</span></div>
+          <button type="button" class="dtp-back-btn" style="align-self:flex-start;" data-open-tool="music_finder">START RECIPE 03 →</button>
+        </div>
+        <div class="workflow-card">
+          <div class="mono" style="font-size:0.70rem;color:#C91A2B;font-weight:700;">RECIPE 04 · EXAM &amp; DESIGN PACK</div>
+          <h3 style="margin:0;font-family:var(--font-poster);font-size:2rem;text-transform:uppercase;">AI REMOVE BG → PS DESIGN → EXACT KB/MB RESIZER</h3>
+          <div class="wf-steps-chain"><span class="wf-step-pill">1. U2-Net Remove BG</span><span>→</span><span class="wf-step-pill">2. PS Thumbnail Pro</span><span>→</span><span class="wf-step-pill">3. Exact KB/MB PDF/IMG</span></div>
+          <button type="button" class="dtp-back-btn" style="align-self:flex-start;" data-open-tool="image_pdf_resizer">START RECIPE 04 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 5: ALL 25 TOOLS SEARCHABLE DIRECTORY (#page/tools)
+       ========================================================================= -->
+  <section id="page-tools" class="ea-page-view subpage-shell subpage-cream">
+    <div class="subpage-inner">
+      <div class="subpage-hero">
+        <div>
+          <div class="mono" style="font-size:0.72rem;letter-spacing:0.18em;color:#C91A2B;">COMPLETE CREATOR OS</div>
+          <h1>ALL 25 DEDICATED TOOLS.</h1>
+        </div>
+        <p>Filter by category, search instantly (or press <code>Ctrl+K</code> anywhere), and open any tool on its own full-screen workspace page.</p>
+      </div>
+      <div class="dir-filter-bar">
+        <input type="search" id="dir-search-input" class="dir-search" placeholder="Search 25 studio tools (SRT, Vocal, Effects, Photoshop, Resizer, SEO)..." />
+        <div id="dir-cat-pills" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+      <div class="unlock-tools-grid" id="dir-tools-grid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 6..30: DEDICATED FULL-SCREEN TOOL PAGE (#tool/<tool_id>)
+       ========================================================================= -->
+  <div id="dedicated-tool-page" class="ea-page-view dedicated-tool-page">
+    <div class="dtp-subbar">
+      <button type="button" class="dtp-back-btn" id="btn-dtp-back-home">← BACK TO ALL WORLDS</button>
+      <div class="dtp-switcher-row">
+        <span class="mono text-muted" style="font-size:0.72rem;">SWITCH TOOL PAGE:</span>
+        <select id="dtp-tool-switcher" class="dtp-quick-select" aria-label="Switch dedicated tool page"></select>
+        <button type="button" class="btn-soft btn-xs mono" id="btn-replay-intro" title="Replay 5s Multilingual Intro">↺ Intro</button>
+      </div>
+    </div>
+
+    <main class="dtp-stage-container" id="center-stage">
+      <div class="pipeline-bus-bar hidden" id="ea-pipeline-bar" role="region" aria-label="Linked Cross-Tool Pipeline">
+        <div class="bus-left">
+          <span class="bus-live-badge mono">🔗 LINKED WORKFLOW</span>
+          <div class="bus-crumbs mono" id="ea-bus-crumbs"></div>
+        </div>
+        <div class="bus-actions">
+          <button type="button" class="btn-cobalt btn-sm hidden" id="btn-bus-return">← Apply Result &amp; Return</button>
+          <button type="button" class="btn-soft btn-xs mono" id="btn-bus-clear" title="Clear Linked Clip">✕ Unlink</button>
+        </div>
+      </div>
+
+      <!-- DEDICATED PAGE A: AI REEL RECREATE STUDIO (Attach → Describe → Analyse → Edit → Export) -->
+      <section class="studio-view active rr-new-view" id="view-reel-recreate">
+        <div class="rr-v2-shell">
+          <!-- Top Bar -->
+          <div class="rr-topbar">
+            <div class="rr-id">
+              <span class="rr-id-icon" aria-hidden="true">✦</span>
+              <div>
+                <strong>Reel Recreate</strong>
+                <small class="mono text-muted">ATTACH → DESCRIBE → ANALYSE → EDIT → EXPORT · 13-STEP AI VIDEO ENGINE</small>
+              </div>
+            </div>
+            <div class="rr-topbar-actions">
+              <button type="button" class="btn-soft btn-xs mono" id="btn-rr-quick-demo">⚡ Try Demo Reel</button>
+              <button type="button" class="btn-soft btn-xs mono" id="btn-rr-new-chat">+ New Reel</button>
+            </div>
+          </div>
+
+          <!-- Workflow Stepper Pill Strip -->
+          <div class="rr-v2-flowbar mono" aria-label="Reel Recreate Workflow">
+            <span class="rr-v2-flow-step active" data-flow-stage="attach">01 ATTACH</span>
+            <span class="rr-v2-flow-arrow">→</span>
+            <span class="rr-v2-flow-step" data-flow-stage="describe">02 DESCRIBE</span>
+            <span class="rr-v2-flow-arrow">→</span>
+            <span class="rr-v2-flow-step" data-flow-stage="analyse">03 ANALYSE</span>
+            <span class="rr-v2-flow-arrow">→</span>
+            <span class="rr-v2-flow-step" data-flow-stage="edit">04 EDIT</span>
+            <span class="rr-v2-flow-arrow">→</span>
+            <span class="rr-v2-flow-step" data-flow-stage="export">05 EXPORT</span>
+          </div>
+
+          <!-- SETUP WORKSPACE (Sections A, B, C) -->
+          <form class="rr-v2-workspace" id="rr-composer-form">
+            <div class="rr-v2-grid">
+              <!-- A. REFERENCE VIDEO INPUT + LIVE PREVIEW -->
+              <div class="rr-v2-card">
+                <div class="rr-v2-card-head">
+                  <div>
+                    <span class="mono rr-v2-step-tag">STEP 01 · REFERENCE VIDEO</span>
+                    <h3>Attach Reference Reel or Video</h3>
+                  </div>
+                  <div class="rr-v2-source-tabs" role="tablist">
+                    <button type="button" class="rr-v2-tab active" data-ref-tab="url">Reel / Video URL</button>
+                    <button type="button" class="rr-v2-tab" data-ref-tab="upload">Upload Video</button>
+                  </div>
+                </div>
+
+                <!-- Tab 1: Instagram Reel URL / Direct Video URL -->
+                <div class="rr-v2-tab-pane active" data-ref-pane="url">
+                  <div class="rr-v2-url-row">
+                    <input
+                      type="url"
+                      id="rr-ref-url-input"
+                      class="rr-v2-input"
+                      placeholder="Paste Instagram Reel URL or direct MP4/MOV video URL (https://...)"
+                      autocomplete="off"
+                    />
+                    <button type="button" class="btn-soft btn-sm mono" id="btn-rr-preview-url">Preview</button>
+                  </div>
+                  <div class="rr-v2-hint mono text-muted">
+                    Supports Instagram Reels, YouTube Shorts, Facebook, TikTok &amp; direct <code>.mp4/.mov/.webm</code> links. If a Reel is private, switch to <strong>Upload Video</strong>.
+                  </div>
+                </div>
+
+                <!-- Tab 2: Upload Reference Video from Device -->
+                <div class="rr-v2-tab-pane" data-ref-pane="upload">
+                  <label class="rr-v2-dropzone" id="rr-ref-dropzone">
+                    <input type="file" id="rr-ref-file-input" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.mkv,.m4v" hidden />
+                    <span class="rr-v2-drop-ico">↑</span>
+                    <strong id="rr-ref-file-label">Click or drop your reference video here</strong>
+                    <small class="mono text-muted">MP4, MOV, WebM, MKV · Up to 300 MB · Instant local preview</small>
+                  </label>
+                </div>
+
+                <!-- Live Reference Video Preview Box -->
+                <div class="rr-v2-ref-preview hidden" id="rr-ref-preview-box">
+                  <div class="rr-v2-preview-head">
+                    <span class="mono" id="rr-ref-preview-badge">REFERENCE READY</span>
+                    <button type="button" class="btn-soft btn-xs mono" id="btn-rr-clear-ref">✕ Remove</button>
+                  </div>
+                  <video id="rr-ref-preview-video" controls playsinline muted class="rr-v2-preview-vid hidden"></video>
+                  <div id="rr-ref-preview-linkcard" class="rr-v2-link-preview hidden"></div>
+                </div>
+
+                <!-- User's Own Footage Upload (to replace clips in the recreated video) -->
+                <div class="rr-v2-footage-box">
+                  <div class="rr-v2-footage-head">
+                    <div>
+                      <span class="mono rr-v2-step-tag">YOUR FOOTAGE (OPTIONAL)</span>
+                      <p class="text-muted" style="font-size:0.80rem; margin:2px 0 0;">Upload 1 full video or multiple clips/photos — AI selects the best shots and cuts them to the reference pacing.</p>
+                    </div>
+                    <label class="btn-soft btn-sm mono" style="cursor:pointer; flex-shrink:0;">
+                      <input type="file" id="rr-user-media-input" multiple accept="video/*,image/*" hidden />
+                      + Add Your Clips / Photos
+                    </label>
+                  </div>
+                  <div class="rr-attached-chips" id="rr-attached-chips"></div>
+                  <div class="mono text-muted" style="font-size:0.72rem;" id="rr-plus-hint">No custom footage attached yet (AI will analyse &amp; recreate the reference style directly, or you can swap clips after).</div>
+                </div>
+              </div>
+
+              <!-- B. EDITING INSTRUCTIONS + C. START BUTTON -->
+              <div class="rr-v2-card rr-v2-card-describe">
+                <div class="rr-v2-card-head">
+                  <div>
+                    <span class="mono rr-v2-step-tag">STEP 02 · AI EDITING BRIEF</span>
+                    <h3>Describe how you want your video to look.</h3>
+                  </div>
+                </div>
+
+                <textarea
+                  id="rr-prompt-input"
+                  class="rr-v2-textarea"
+                  rows="5"
+                  placeholder="Example: Recreate this Reel using my footage. Sync every cut with the music beats, apply smooth cinematic colour grading, and add automatic Hinglish captions..."
+                ></textarea>
+
+                <div class="rr-v2-examples-wrap">
+                  <span class="mono text-muted" style="font-size:0.68rem; font-weight:700;">CLICK TO ADD EXAMPLE INSTRUCTIONS:</span>
+                  <div class="rr-v2-example-chips" id="rr-example-chips">
+                    <button type="button" class="rr-v2-ex-chip" data-ex-prompt="Recreate this Reel using my footage.">Recreate this Reel using my footage.</button>
+                    <button type="button" class="rr-v2-ex-chip" data-ex-prompt="Match the original video's editing style.">Match the original video's editing style.</button>
+                    <button type="button" class="rr-v2-ex-chip" data-ex-prompt="Add cinematic transitions and smooth cuts.">Add cinematic transitions and smooth cuts.</button>
+                    <button type="button" class="rr-v2-ex-chip" data-ex-prompt="Sync every cut with the music beats.">Sync every cut with the music beats.</button>
+                    <button type="button" class="rr-v2-ex-chip" data-ex-prompt="Use smooth cinematic colour grading.">Use smooth cinematic colour grading.</button>
+                    <button type="button" class="rr-v2-ex-chip" data-ex-prompt="Add automatic Hinglish captions.">Add automatic Hinglish captions.</button>
+                    <button type="button" class="rr-v2-ex-chip" data-ex-prompt="Make this video more engaging and professional.">Make this video more engaging and professional.</button>
+                  </div>
+                </div>
+
+                <!-- Collapsible Advanced Options (Title, Side Labels, Audio Stem, User Media Link) -->
+                <div class="rr-instr-wrap" style="margin-top:4px;">
+                  <button type="button" class="rr-instr-toggle mono" id="btn-rr-instr-toggle" aria-expanded="false">
+                    <span id="rr-instr-arrow">▸</span> Optional: Title overlay, audio stem &amp; footage link settings
+                  </button>
+                  <div class="rr-instr-panel hidden" id="rr-instr-panel">
+                    <div class="rr-instr-grid">
+                      <label class="rr-field"><span class="mono">OPENING TITLE (OPTIONAL)</span><input type="text" id="rr-opt-title" placeholder="Leave blank for clean video" /></label>
+                      <label class="rr-field"><span class="mono">SIDE LABEL LEFT</span><input type="text" id="rr-opt-side-l" placeholder="Optional" /></label>
+                      <label class="rr-field"><span class="mono">SIDE LABEL RIGHT</span><input type="text" id="rr-opt-side-r" placeholder="Optional" /></label>
+                      <label class="rr-field"><span class="mono">AUDIO TRACK</span>
+                        <select id="rr-opt-stem">
+                          <option value="auto" selected>Auto (Smart Speech + Music Balance)</option>
+                          <option value="master">Original Master Audio</option>
+                          <option value="song">Isolated Background Music Only</option>
+                          <option value="vocals">Isolated Vocals Only</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="rr-instr-row2">
+                      <label class="rr-field" style="flex:1;"><span class="mono">OR PASTE YOUR OWN VIDEO LINK FOR AUTO-CUT</span><input type="url" id="rr-opt-user-url" placeholder="Optional: https://... (auto-selects best shots)" /></label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- C. PROMINENT START EDITING BUTTON -->
+                <div class="rr-v2-cta-bar">
+                  <button type="submit" class="rr-v2-primary-btn" id="btn-rr-submit">
+                    <span>✦ Recreate My Reel</span>
+                  </button>
+                  <span class="mono text-muted" style="font-size:0.70rem;">Real backend FFmpeg + OpenCV + Whisper ONNX processing · Live 13-step status</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Completed Reels Strip -->
+            <div class="rr-recent-bar hidden" id="rr-recent-bar" style="margin-top:4px;">
+              <span class="mono text-muted">RECENT COMPLETED REELS:</span>
+              <div class="recent-pills" id="rr-recent-pills"></div>
+            </div>
+          </form>
+
+          <!-- LIVE 13-STEP PROCESSING DASHBOARD + FINAL OUTPUT STREAM -->
+          <div class="rr-v2-results-feed" id="rr-feed">
+            <div class="rr-stream" id="rr-stream"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEDICATED PAGE B: ALL OTHER 24 CREATOR TOOLS -->
+      <section class="studio-view" id="view-tool-stage">
+        <div class="view-header tool-photo-header" id="tk-tool-hero-header">
+          <div class="tool-photo-header-inner">
+            <span class="crumb mono text-accent" id="tk-active-kicker">EDITION ANKIT &gt; TOOL</span>
+            <h1 id="tk-active-title">1,000+ Pro Effects Vault</h1>
+            <p class="view-sub" id="tk-active-desc">Search Sapphire, BCC, Red Giant, ResolveFX, Premiere &amp; CapCut plugins, adjust manually &amp; apply.</p>
+          </div>
+        </div>
+        <div class="glass-card tk-workspace-card"><div class="tk-stage-body" id="tk-stage-body"></div></div>
+        <div class="glass-card tk-result-shell" id="tk-result-shell">
+          <div class="mono text-muted" style="font-size:0.75rem; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+            <span>LIVE OUTPUT PREVIEW · LINKED CROSS-TOOL BUS</span>
+            <span class="text-accent">EDITION ANKIT ENGINE</span>
+          </div>
+          <div id="tk-result-box"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== CTRL+K SPOTLIGHT COMMAND PALETTE ==================== -->
+  <div class="cmdk-backdrop hidden" id="cmdk-backdrop" role="dialog" aria-label="Quick Studio Command Palette">
+    <div class="cmdk-modal">
+      <input type="search" id="cmdk-input" class="cmdk-input" placeholder="Jump to any of 25 tools or pages (SRT, Vocal, Lab, Workflows, PS)..." autocomplete="off" />
+      <div class="cmdk-list" id="cmdk-list"></div>
+    </div>
+  </div>
+
+  <!-- LIVE SCROLL CINEMA TIMECODE HUD -->
+  <div class="scroll-timecode-hud" aria-hidden="true">
+    <span class="tc-dot"></span><span>TC</span><span id="scroll-tc-val">00:00:00:00</span>
+  </div>
+
+  <!-- ==================== SLIDE-OVER FREE AI COPILOT DRAWER ==================== -->
+  <div class="ai-drawer-backdrop hidden" id="ai-drawer-backdrop"></div>
+  <aside class="right-assistant ai-slide-drawer" id="right-assistant" aria-label="Free Live AI Editing Copilot">
+    <div class="chat-head">
+      <div class="chat-head-id">
+        <span class="chat-avatar" aria-hidden="true">✦</span>
+        <div>
+          <strong class="chat-title">Free AI Editing Copilot</strong>
+          <small class="mono text-emerald" id="chat-mode-badge">● 100% FREE LIVE AI · NO API KEY</small>
+        </div>
+      </div>
+      <button type="button" class="btn-soft btn-xs mono" id="btn-close-ai-drawer">✕</button>
+    </div>
+
+    <div class="chat-quick-chips mono">
+      <button type="button" class="chat-chip chip-accent" data-skill-pick="reel_recreate">✦ /Reel</button>
+      <button type="button" class="chat-chip" data-prompt="/srt">SRT Pro</button>
+      <button type="button" class="chat-chip" data-prompt="/effects">1K+ FX</button>
+      <button type="button" class="chat-chip" data-prompt="/vocal">Vocal AI</button>
+      <button type="button" class="chat-chip" data-prompt="/seo">Viral SEO</button>
+      <button type="button" class="chat-chip" data-prompt="/resize">KB/MB</button>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg assistant">
+        <strong>EDITION ANKIT · FREE LIVE AI</strong>
+        <p>Zero API key needed! Ask me anything about editing, Hinglish hooks, After Effects, color grading, or type <code>/</code> to jump straight into any of our <strong>25 dedicated tool pages</strong>!</p>
+      </div>
+    </div>
+
+    <div class="slash-menu hidden" id="chat-slash-menu" role="listbox" aria-label="AI Editing Skills">
+      <div class="slash-menu-head mono">SKILLS · SELECT OR TYPE TO FILTER</div>
+      <div class="slash-menu-list" id="chat-slash-list"></div>
+    </div>
+
+    <form class="chat-composer" id="chat-form">
+      <div class="chat-skill-row" id="chat-skill-row">
+        <button type="button" class="btn-skill-trigger mono" id="btn-open-slash" title="Attach an AI Skill">+ Skill /</button>
+        <span class="attached-skill-chip hidden mono" id="attached-skill-chip">
+          <span id="attached-skill-name">✦ Reel Recreate</span>
+          <button type="button" id="btn-clear-skill" aria-label="Remove skill">×</button>
+        </span>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Ask Free AI anything, paste a Reel link, or type / ..." autocomplete="off" required />
+        <button type="submit" class="btn-cobalt btn-send" id="btn-chat-send" title="Send">↑</button>
+      </div>
+    </form>
+  </aside>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/webgl-stage.js?v=w6"></script>
+  <script src="/js/fonts-catalog.js?v=w5"></script>
+  <script src="/js/thumb-studio.js?v=w6"></script>
+  <script src="/js/app.js?v=p3c"></script>
+  <script src="/js/fx-webgl-engine.js?v=p2a"></script>
+  <script src="/js/phase3-overlays.js?v=p3a"></script>
+  <script src="/js/montage-studio.js?v=m3"></script>
+  <script src="/js/ai-assistant.js?v=ai5"></script>
+  <script src="/js/topaz-and-downloader.js?v=td2"></script>
+  <script src="/js/toolkit.js?v=g14"></script>
+  <script src="/js/worlds.js?v=w6"></script>
+  <script src="/js/deep-neumorph-motion.js?v=dn1"></script>
+  <script src="/js/deep-neumorph-console.js?v=dn2"></script>
+  <script src="/js/deep-cursor.js?v=dn2"></script>
+</body>
+</html>

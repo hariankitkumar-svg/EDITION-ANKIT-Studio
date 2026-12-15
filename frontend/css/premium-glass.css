@@ -1,0 +1,732 @@
+/* ==========================================================================
+   EDITION ANKIT — PREMIUM GLASSMORPHISM DESIGN SYSTEM
+   Structural reference: design-reference/UI-2.html
+   Visual language: Frosted layered glass (Step 2: Homepage + Navbar only)
+   ZERO changes to content, features, routes, forms, or backend logic.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Shared Glassmorphism Design Tokens */
+  --pg-bg: radial-gradient(1200px 760px at 18% 0%, #FFFFFF 0%, #F2F3F7 48%, #E4E7EF 100%);
+  --pg-bg-solid: #EBEDF3;
+  --pg-glass: rgba(255, 255, 255, 0.55);
+  --pg-glass-hover: rgba(255, 255, 255, 0.72);
+  --pg-glass-deep: rgba(255, 255, 255, 0.35);
+  --pg-glass-inset: rgba(34, 35, 38, 0.06);
+  --pg-blur: blur(20px) saturate(150%);
+  --pg-blur-deep: blur(25px) saturate(160%);
+  --pg-border: 1px solid rgba(255, 255, 255, 0.75);
+  --pg-border-deep: 1px solid rgba(255, 255, 255, 0.55);
+  --pg-border-subtle: 1px solid rgba(34, 35, 38, 0.06);
+  --pg-shadow:
+    0 8px 32px rgba(31, 38, 135, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+  --pg-shadow-hover:
+    0 16px 40px rgba(31, 38, 135, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.05);
+  --pg-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --pg-accent: #1A73E8;
+  --pg-accent-grad: linear-gradient(135deg, #3B8AF5 0%, #1A73E8 55%, #1557B0 100%);
+  --pg-text: #222326;
+  --pg-muted: #737780;
+  --pg-font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Consistent Border Radii */
+  --pg-r-card: 22px;
+  --pg-r-btn: 14px;
+  --pg-r-input: 12px;
+  --pg-r-sm: 10px;
+}
+
+/* Visible Blue Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--pg-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* Soft Neutral Light Grey / Off-White Canvas */
+html {
+  background: var(--pg-bg-solid) !important;
+}
+body {
+  background: var(--pg-bg) !important;
+  color: var(--pg-text) !important;
+  font-family: var(--pg-font) !important;
+  min-height: 100vh;
+}
+
+/* Soft Ambient Depth Spheres (strictly subtle behind frosted glass) */
+#home-worlds-experience::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(520px circle at 12% 18%, rgba(26, 115, 232, 0.09), transparent 65%),
+    radial-gradient(480px circle at 88% 26%, rgba(124, 156, 230, 0.11), transparent 68%),
+    radial-gradient(560px circle at 52% 85%, rgba(205, 218, 244, 0.18), transparent 70%);
+}
+
+/* ==========================================================================
+   FLOATING GLASS NAVBAR (Frosted, Thin White Border, Active Inset Glass)
+   ========================================================================== */
+.world-navbar {
+  background: var(--pg-glass) !important;
+  backdrop-filter: var(--pg-blur) !important;
+  -webkit-backdrop-filter: var(--pg-blur) !important;
+  border: var(--pg-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--pg-highlight), var(--pg-shadow) !important;
+  padding: 7px 10px 7px 14px !important;
+  gap: 12px !important;
+  max-width: calc(100vw - 24px) !important;
+}
+
+.wnav-wordmark {
+  font-family: var(--pg-font) !important;
+  color: var(--pg-text) !important;
+  font-size: 0.90rem !important;
+  letter-spacing: 0.09em !important;
+}
+.wnav-wordmark strong { color: var(--pg-text) !important; font-weight: 700 !important; }
+.wnav-wordmark span { color: var(--pg-muted) !important; font-weight: 500 !important; }
+.wnav-wordmark i { background: rgba(34, 35, 38, 0.18) !important; }
+
+.wnav-link {
+  font-family: var(--pg-font) !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: var(--pg-muted) !important;
+  padding: 7px 12px !important;
+  border-radius: var(--pg-r-sm) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease !important;
+}
+.wnav-link:hover {
+  color: var(--pg-text) !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  transform: translateY(-1px) !important;
+}
+.wnav-link.active {
+  color: var(--pg-text) !important;
+  font-weight: 600 !important;
+  background: var(--pg-glass-inset) !important;
+  border-color: rgba(34, 35, 38, 0.06) !important;
+  box-shadow: inset 0 1px 3px rgba(34, 35, 38, 0.10), 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+.wnav-cta-ghost {
+  font-family: var(--pg-font) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  color: var(--pg-text) !important;
+  background: var(--pg-glass-deep) !important;
+  backdrop-filter: var(--pg-blur) !important;
+  border: var(--pg-border) !important;
+  border-radius: var(--pg-r-btn) !important;
+  padding: 8px 13px !important;
+  box-shadow: var(--pg-highlight), 0 2px 8px rgba(31, 38, 135, 0.06) !important;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease !important;
+}
+.wnav-cta-ghost:hover {
+  background: var(--pg-glass-hover) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--pg-highlight), 0 6px 16px rgba(31, 38, 135, 0.10) !important;
+}
+.wnav-cta-ghost:active {
+  transform: translateY(0) !important;
+}
+
+.wnav-cta-red {
+  font-family: var(--pg-font) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  color: #FFFFFF !important;
+  background: var(--pg-accent-grad) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: var(--pg-r-btn) !important;
+  padding: 8px 15px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(26, 115, 232, 0.28) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
+}
+.wnav-cta-red:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 24px rgba(26, 115, 232, 0.34) !important;
+}
+.wnav-cta-red:active { transform: translateY(0) !important; }
+
+#ae-detected-pill {
+  background: var(--pg-glass-deep) !important;
+  color: var(--pg-text) !important;
+  border: var(--pg-border) !important;
+  border-radius: var(--pg-r-sm) !important;
+  box-shadow: var(--pg-highlight) !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   HOMEPAGE (#home-worlds-experience) — PREMIUM FROSTED GLASS
+   ========================================================================== */
+#home-worlds-experience {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  color: var(--pg-text) !important;
+  font-family: var(--pg-font) !important;
+}
+
+/* Shared Glass Card Base with Moving Light Reflection & Max 4° Tilt */
+#home-worlds-experience .split-world-card,
+#home-worlds-experience .live-nle-deck,
+#home-worlds-experience .unlock-tool-card {
+  position: relative;
+}
+#home-worlds-experience .hero-hud-left,
+#home-worlds-experience .hero-hud-right,
+#home-worlds-experience .split-world-card,
+#home-worlds-experience .live-nle-deck,
+#home-worlds-experience .unlock-tool-card {
+  background:
+    radial-gradient(280px circle at var(--gmx, 20%) var(--gmy, 0%), rgba(255, 255, 255, 0.52), transparent 68%),
+    var(--pg-glass) !important;
+  backdrop-filter: var(--pg-blur) !important;
+  -webkit-backdrop-filter: var(--pg-blur) !important;
+  border: var(--pg-border) !important;
+  border-radius: var(--pg-r-card) !important;
+  box-shadow: var(--pg-highlight), var(--pg-shadow) !important;
+  color: var(--pg-text) !important;
+  transform: perspective(1000px) rotateX(var(--grx, 0deg)) rotateY(var(--gry, 0deg));
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+#home-worlds-experience .split-world-card:hover,
+#home-worlds-experience .unlock-tool-card:hover {
+  background:
+    radial-gradient(280px circle at var(--gmx, 20%) var(--gmy, 0%), rgba(255, 255, 255, 0.68), transparent 68%),
+    var(--pg-glass-hover) !important;
+  box-shadow: var(--pg-highlight), var(--pg-shadow-hover) !important;
+  transform: translateY(-3px) perspective(1000px) rotateX(var(--grx, 0deg)) rotateY(var(--gry, 0deg)) !important;
+}
+
+/* ---------- SECTION 1: HERO STAGE ---------- */
+#home-worlds-experience .hero-world-stage {
+  background: transparent !important;
+  color: var(--pg-text) !important;
+  min-height: 760px !important;
+}
+
+#home-worlds-experience .hero-kicker-center {
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.14em !important;
+  color: var(--pg-accent) !important;
+  opacity: 1 !important;
+  background: var(--pg-glass-deep);
+  backdrop-filter: var(--pg-blur-deep);
+  border: var(--pg-border-deep);
+  padding: 6px 16px;
+  border-radius: 999px;
+  box-shadow: var(--pg-highlight), 0 4px 14px rgba(31, 38, 135, 0.06);
+}
+
+#home-worlds-experience .hero-giant-title {
+  font-family: var(--pg-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--pg-text) !important;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.85) !important;
+  top: 15.5vh !important;
+  font-size: clamp(3.6rem, 11vw, 9.4rem) !important;
+}
+
+/* Floating Glass Spec Chips */
+#home-worlds-experience .hero-float-chip {
+  background: var(--pg-glass-deep) !important;
+  backdrop-filter: var(--pg-blur-deep) !important;
+  -webkit-backdrop-filter: var(--pg-blur-deep) !important;
+  color: var(--pg-text) !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 500 !important;
+  border: var(--pg-border) !important;
+  border-radius: var(--pg-r-sm) !important;
+  box-shadow: var(--pg-highlight), var(--pg-shadow) !important;
+  padding: 8px 14px !important;
+}
+
+/* Frosted Glass Centerpiece Ring */
+#home-worlds-experience .hero-centerpiece-orb {
+  bottom: -11vh !important;
+  width: min(50vh, 42vw, 440px) !important;
+  padding: 16px;
+  border-radius: 50% !important;
+  background: var(--pg-glass-deep);
+  backdrop-filter: var(--pg-blur-deep);
+  -webkit-backdrop-filter: var(--pg-blur-deep);
+  border: var(--pg-border);
+  box-shadow: var(--pg-highlight), 0 20px 54px rgba(31, 38, 135, 0.16) !important;
+  filter: none !important;
+}
+#home-worlds-experience .hero-disc-ring {
+  border: 1px dashed rgba(34, 35, 38, 0.18) !important;
+}
+
+/* Hero HUD Glass Panels */
+#home-worlds-experience .hero-hud-left,
+#home-worlds-experience .hero-hud-right {
+  position: absolute !important;
+  padding: 20px 22px !important;
+  bottom: 52px !important;
+  z-index: 6 !important;
+}
+#home-worlds-experience .hero-hud-left { left: 4vw !important; max-width: 345px !important; }
+#home-worlds-experience .hero-hud-right { right: 4vw !important; min-width: 240px; }
+
+#home-worlds-experience .hero-idx-big {
+  font-family: var(--pg-font) !important;
+  font-weight: 700 !important;
+  color: var(--pg-accent) !important;
+}
+#home-worlds-experience .hero-idx-tot {
+  color: var(--pg-muted) !important;
+  opacity: 1 !important;
+}
+#home-worlds-experience .hero-sub-name {
+  font-family: var(--pg-font) !important;
+  font-weight: 700 !important;
+  font-size: 1.08rem !important;
+  color: var(--pg-text) !important;
+}
+#home-worlds-experience .hero-desc {
+  font-family: var(--pg-font) !important;
+  font-size: 0.85rem !important;
+  color: var(--pg-muted) !important;
+  opacity: 1 !important;
+}
+
+#home-worlds-experience .hero-circle-btn {
+  background: var(--pg-glass-deep) !important;
+  backdrop-filter: var(--pg-blur) !important;
+  color: var(--pg-text) !important;
+  border: var(--pg-border) !important;
+  box-shadow: var(--pg-highlight), 0 4px 12px rgba(31, 38, 135, 0.08) !important;
+  transition: transform 0.16s ease, background 0.16s ease !important;
+}
+#home-worlds-experience .hero-circle-btn:hover {
+  background: var(--pg-glass-hover) !important;
+  color: var(--pg-accent) !important;
+  transform: translateY(-2px) !important;
+}
+
+#home-worlds-experience .hero-launch-btn {
+  background: var(--pg-accent-grad) !important;
+  color: #FFFFFF !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+  font-size: 0.80rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: var(--pg-r-btn) !important;
+  padding: 11px 20px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 22px rgba(26, 115, 232, 0.28) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+#home-worlds-experience .hero-launch-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 12px 28px rgba(26, 115, 232, 0.34) !important;
+}
+
+#home-worlds-experience .hw-dot {
+  width: 24px !important;
+  height: 24px !important;
+  border: 2px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 3px 10px rgba(31, 38, 135, 0.12) !important;
+}
+#home-worlds-experience .hw-dot.active {
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.26), 0 4px 12px rgba(31, 38, 135, 0.16) !important;
+}
+#home-worlds-experience .hero-specs-list {
+  color: var(--pg-muted) !important;
+  opacity: 1 !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 500 !important;
+  font-size: 0.74rem !important;
+}
+#home-worlds-experience .hero-specs-list li::after {
+  background: var(--pg-accent) !important;
+  opacity: 1 !important;
+}
+#home-worlds-experience .hero-scroll-cue {
+  background: var(--pg-glass-deep) !important;
+  backdrop-filter: var(--pg-blur) !important;
+  color: var(--pg-muted) !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 500 !important;
+  border: var(--pg-border-deep) !important;
+  box-shadow: var(--pg-highlight) !important;
+  opacity: 1 !important;
+}
+
+/* ---------- MARQUEE TICKER (Deep Glass Strip) ---------- */
+#home-worlds-experience .ea-marquee-band {
+  background: var(--pg-glass-deep) !important;
+  backdrop-filter: var(--pg-blur-deep) !important;
+  border-top: var(--pg-border) !important;
+  border-bottom: var(--pg-border) !important;
+  box-shadow: var(--pg-highlight), 0 4px 20px rgba(31, 38, 135, 0.04) !important;
+}
+#home-worlds-experience .ea-marquee-track {
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+  letter-spacing: 0.08em !important;
+  color: var(--pg-text) !important;
+}
+#home-worlds-experience .ea-marquee-track span.m-sep {
+  color: var(--pg-accent) !important;
+}
+
+/* ---------- SECTION 2: SIX FLAGSHIP WORLDS ---------- */
+#home-worlds-experience .split-worlds-band {
+  background: transparent !important;
+  padding: 74px 0 !important;
+}
+#home-worlds-experience .sw-band-head .mono {
+  color: var(--pg-accent) !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+}
+#home-worlds-experience .sw-band-head h2 {
+  font-family: var(--pg-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--pg-text) !important;
+}
+#home-worlds-experience .sw-band-head p {
+  color: var(--pg-muted) !important;
+  font-family: var(--pg-font) !important;
+}
+#home-worlds-experience .split-cards-grid {
+  gap: 24px !important;
+}
+#home-worlds-experience .split-world-card {
+  padding: 24px !important;
+}
+#home-worlds-experience .split-world-card h3,
+#home-worlds-experience .split-world-card strong {
+  font-family: var(--pg-font) !important;
+  font-weight: 700 !important;
+  color: var(--pg-text) !important;
+}
+#home-worlds-experience .split-world-card p {
+  font-family: var(--pg-font) !important;
+  color: var(--pg-muted) !important;
+}
+#home-worlds-experience .split-world-card .swc-live-art {
+  background: var(--pg-glass-deep) !important;
+  backdrop-filter: var(--pg-blur-deep) !important;
+  border: var(--pg-border-deep) !important;
+  border-radius: var(--pg-r-input) !important;
+  color: var(--pg-text) !important;
+  padding: 11px 13px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+#home-worlds-experience .split-world-card .swc-live-art span {
+  color: var(--pg-text) !important;
+  border-color: rgba(26, 115, 232, 0.45) !important;
+}
+#home-worlds-experience .split-world-card .swc-live-art span[style*="font-weight:700"],
+#home-worlds-experience .split-world-card .swc-live-art span[style*="dashed"] {
+  color: var(--pg-accent) !important;
+}
+#home-worlds-experience .split-world-card .swc-bars i {
+  background: var(--pg-accent-grad) !important;
+}
+#home-worlds-experience .split-world-card button,
+#home-worlds-experience .split-world-card .swc-cta {
+  background: var(--pg-glass-deep) !important;
+  color: var(--pg-text) !important;
+  border: var(--pg-border) !important;
+  border-radius: var(--pg-r-btn) !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+  padding: 9px 15px !important;
+  box-shadow: var(--pg-highlight), 0 4px 12px rgba(31, 38, 135, 0.06) !important;
+  transition: transform 0.16s ease, background 0.16s ease !important;
+}
+#home-worlds-experience .split-world-card button:hover,
+#home-worlds-experience .split-world-card .swc-cta:hover {
+  background: var(--pg-accent-grad) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ---------- SECTION 3: INTERACTIVE LIVE NLE TIMELINE DECK ---------- */
+#home-worlds-experience .cravings-kinetic-band {
+  background: transparent !important;
+  color: var(--pg-text) !important;
+  padding: 72px 4vw !important;
+}
+#home-worlds-experience .cravings-kicker {
+  color: var(--pg-accent) !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+}
+#home-worlds-experience .cravings-headline {
+  font-family: var(--pg-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--pg-text) !important;
+}
+#home-worlds-experience .cravings-sub {
+  color: var(--pg-muted) !important;
+  font-family: var(--pg-font) !important;
+}
+#home-worlds-experience .stretch-bar-wrap {
+  color: var(--pg-muted) !important;
+  font-family: var(--pg-font) !important;
+}
+#home-worlds-experience .stretch-track {
+  background: var(--pg-glass-inset) !important;
+  border: var(--pg-border-deep) !important;
+  height: 12px !important;
+  border-radius: 999px !important;
+  padding: 2px !important;
+}
+#home-worlds-experience .stretch-fill {
+  background: var(--pg-accent-grad) !important;
+  border-radius: 999px !important;
+}
+#home-worlds-experience .live-nle-deck {
+  padding: 22px !important;
+}
+#home-worlds-experience .nle-deck-top {
+  color: var(--pg-muted) !important;
+  border-bottom: 1px solid rgba(34, 35, 38, 0.08) !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+}
+#home-worlds-experience .nle-deck-tracks {
+  background: var(--pg-glass-deep) !important;
+  border: var(--pg-border-deep) !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  margin: 14px 0 !important;
+}
+#home-worlds-experience .nle-track-row {
+  background: rgba(255, 255, 255, 0.62) !important;
+  border: var(--pg-border) !important;
+  border-radius: var(--pg-r-sm) !important;
+  padding: 7px 10px !important;
+  transition: background 0.16s ease, transform 0.16s ease !important;
+}
+#home-worlds-experience .nle-track-row:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+  transform: translateY(-1px) !important;
+}
+#home-worlds-experience .nle-track-lbl {
+  color: var(--pg-text) !important;
+  font-weight: 700 !important;
+}
+#home-worlds-experience .nle-clip {
+  background: var(--pg-accent-grad) !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+}
+#home-worlds-experience .nle-playhead {
+  background: var(--pg-accent) !important;
+}
+
+/* ---------- SECTION 4: ALL 25 TOOLS UNLOCKER ---------- */
+#home-worlds-experience .editorial-unlock-band {
+  background: transparent !important;
+  color: var(--pg-text) !important;
+  padding: 68px 4vw 96px !important;
+}
+#home-worlds-experience .eu-kicker-sm {
+  color: var(--pg-muted) !important;
+  font-family: var(--pg-font) !important;
+}
+#home-worlds-experience .eu-kicker-red {
+  color: var(--pg-accent) !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+}
+#home-worlds-experience .eu-giant {
+  font-family: var(--pg-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--pg-text) !important;
+}
+#home-worlds-experience .eu-step-bar {
+  background: var(--pg-glass-inset) !important;
+  border: var(--pg-border-deep) !important;
+  height: 10px !important;
+  border-radius: 999px !important;
+}
+#home-worlds-experience .eu-step-bar.active {
+  background: var(--pg-accent-grad) !important;
+}
+#home-worlds-experience .ugb-head {
+  border-bottom: 1px solid rgba(34, 35, 38, 0.10) !important;
+  padding-bottom: 10px !important;
+}
+#home-worlds-experience .ugb-title {
+  font-family: var(--pg-font) !important;
+  font-weight: 700 !important;
+  color: var(--pg-text) !important;
+}
+#home-worlds-experience .ugb-count {
+  background: var(--pg-glass-deep) !important;
+  color: var(--pg-accent) !important;
+  border: var(--pg-border) !important;
+  border-radius: 999px !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+}
+#home-worlds-experience .unlock-tools-grid {
+  gap: 20px !important;
+}
+#home-worlds-experience .unlock-tool-card {
+  padding: 20px !important;
+}
+#home-worlds-experience .unlock-tool-card .utc-ico {
+  background: var(--pg-glass-deep) !important;
+  color: var(--pg-accent) !important;
+  border: var(--pg-border) !important;
+  border-radius: var(--pg-r-sm) !important;
+  box-shadow: var(--pg-highlight), 0 4px 10px rgba(31, 38, 135, 0.06) !important;
+}
+#home-worlds-experience .unlock-tool-card .utc-badge {
+  background: rgba(26, 115, 232, 0.10) !important;
+  color: var(--pg-accent) !important;
+  border-radius: 999px !important;
+  font-family: var(--pg-font) !important;
+  font-weight: 600 !important;
+}
+#home-worlds-experience .unlock-tool-card strong {
+  font-family: var(--pg-font) !important;
+  font-weight: 700 !important;
+  color: var(--pg-text) !important;
+}
+#home-worlds-experience .unlock-tool-card small {
+  font-family: var(--pg-font) !important;
+  color: var(--pg-muted) !important;
+}
+#home-worlds-experience .unlock-tool-card .utc-open {
+  font-family: var(--pg-font) !important;
+  color: var(--pg-accent) !important;
+  font-weight: 600 !important;
+}
+
+.scroll-tc-hud {
+  background: var(--pg-glass) !important;
+  backdrop-filter: var(--pg-blur) !important;
+  color: var(--pg-text) !important;
+  border: var(--pg-border) !important;
+  box-shadow: var(--pg-highlight), var(--pg-shadow) !important;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE (<= 900px): Single column, lighter blur/shadow, no X scroll
+   ========================================================================== */
+@media (max-width: 900px) {
+  :root {
+    --pg-blur: blur(12px) saturate(140%);
+    --pg-blur-deep: blur(14px) saturate(145%);
+    --pg-shadow: 0 4px 18px rgba(31, 38, 135, 0.07), 0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .world-navbar {
+    top: 10px !important;
+    padding: 6px 8px 6px 10px !important;
+    gap: 6px !important;
+    width: calc(100vw - 16px) !important;
+    justify-content: space-between !important;
+  }
+  .wnav-links,
+  #ae-detected-pill,
+  #btn-open-cmdk { display: none !important; }
+  .wnav-cta-ghost { padding: 6px 10px !important; font-size: 0.70rem !important; white-space: nowrap !important; }
+  .wnav-cta-red { padding: 7px 11px !important; font-size: 0.70rem !important; white-space: nowrap !important; }
+
+  #home-worlds-experience .hero-world-stage {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 88px 16px 36px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+    overflow: visible !important;
+  }
+  #home-worlds-experience .hero-kicker-center,
+  #home-worlds-experience .hero-giant-title,
+  #home-worlds-experience .hero-centerpiece-orb,
+  #home-worlds-experience .hero-hud-left,
+  #home-worlds-experience .hero-hud-right,
+  #home-worlds-experience .hero-scroll-cue {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #home-worlds-experience .hero-giant-title {
+    font-size: clamp(2.4rem, 11.5vw, 3.6rem) !important;
+  }
+  #home-worlds-experience .hero-float-chip { display: none !important; }
+  #home-worlds-experience .hero-centerpiece-orb {
+    width: 220px !important;
+    height: 220px !important;
+    padding: 12px !important;
+  }
+  #home-worlds-experience .hero-specs-list { align-items: flex-start !important; }
+
+  #home-worlds-experience .split-cards-grid,
+  #home-worlds-experience .cravings-inner,
+  #home-worlds-experience .unlock-tools-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  #home-worlds-experience .cravings-inner > *,
+  #home-worlds-experience .live-nle-deck {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  #home-worlds-experience .nle-deck-tracks { overflow-x: auto !important; }
+  #home-worlds-experience .nle-deck-foot { flex-wrap: wrap !important; gap: 8px !important; }
+  #home-worlds-experience .split-worlds-band,
+  #home-worlds-experience .cravings-kinetic-band,
+  #home-worlds-experience .editorial-unlock-band {
+    padding: 44px 16px !important;
+  }
+  .scroll-tc-hud { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  #home-worlds-experience .hero-hud-left,
+  #home-worlds-experience .hero-hud-right,
+  #home-worlds-experience .split-world-card,
+  #home-worlds-experience .live-nle-deck,
+  #home-worlds-experience .unlock-tool-card {
+    transform: none !important;
+  }
+}
