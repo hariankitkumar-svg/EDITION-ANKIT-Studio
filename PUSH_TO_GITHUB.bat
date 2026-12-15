@@ -16,10 +16,12 @@ if errorlevel 1 (
 
 git add -A
 git diff --cached --quiet
-if not errorlevel 1 (
+if errorlevel 1 (
     set /p MSG="Enter commit message (or press Enter for 'Update EDITION ANKIT Studio'): "
     if "%MSG%"=="" set "MSG=Update EDITION ANKIT Studio"
     git commit -m "%MSG%"
+) else (
+    echo [Info] Working tree clean — no new local file changes to commit.
 )
 
 git remote get-url origin >nul 2>&1
