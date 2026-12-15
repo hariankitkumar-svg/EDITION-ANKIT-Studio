@@ -1013,22 +1013,74 @@ async def api_srt_open_folder(run_id: str) -> dict[str, Any]:
 
 
 # =============================================================================
-# CINEMA MONTAGE STUDIO: UPLOAD, LIVE PROGRESS RENDER & SERVE MP4
+# CINEMA MONTAGE STUDIO v2.0: UPLOAD, MANIFEST, BEAT-SYNC, BUS IMPORT & RENDER
 # =============================================================================
+import json as _json
+import tempfile as _tempfile
 import cv2 as _cv2
+from backend.pipeline.audio import _detect_beats_and_waveform, _read_wav_stereo
+from backend.pipeline.ffmpeg_utils import run_ffmpeg as _run_ffmpeg
 from backend.pipeline.montage_renderer import render_montage_composition
 
 MONTAGE_DIR = DATA_DIR / "montage"
 MONTAGE_MEDIA_DIR = MONTAGE_DIR / "media"
 MONTAGE_RENDERS_DIR = MONTAGE_DIR / "renders"
+MONTAGE_MANIFEST = MONTAGE_DIR / "manifest.json"
 MONTAGE_MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 MONTAGE_RENDERS_DIR.mkdir(parents=True, exist_ok=True)
 
 _MONTAGE_RENDERS: dict[str, dict[str, Any]] = {}
 
 
+def _load_montage_manifest() -> dict[str, dict[str, Any]]:
+    if MONTAGE_MANIFEST.is_file():
+        try:
+            data = _json.loads(MONTAGE_MANIFEST.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {}
+
+
+def _save_montage_manifest(manifest: dict[str, dict[str, Any]]) -> None:
+    try:
+        MONTAGE_MANIFEST.write_text(_json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _probe_montage_file(dest: Path, kind: str) -> tuple[float, int, int]:
+    dur, w, h = 5.0, 1080, 1920
+    if kind == "video":
+        cap = _cv2.VideoCapture(str(dest))
+        if cap.isOpened():
+            fps = float(cap.get(_cv2.CAP_PROP_FPS) or 30.0)
+            frames = float(cap.get(_cv2.CAP_PROP_FRAME_COUNT) or 0.0)
+            w = int(cap.get(_cv2.CAP_PROP_FRAME_WIDTH) or 1080)
+            h = int(cap.get(_cv2.CAP_PROP_FRAME_HEIGHT) or 1920)
+            dur = round(frames / max(1.0, fps), 2) if frames > 0 else 5.0
+            cap.release()
+    elif kind == "image":
+        img = _cv2.imread(str(dest))
+        if img is not None:
+            h, w = img.shape[:2]
+        dur = 5.0
+    return dur, w, h
+
+
 class MontageRenderBody(BaseModel):
     composition: dict[str, Any]
+    title: str = Field(default="")
+
+
+class MontageBeatBody(BaseModel):
+    media_id: str
+
+
+class MontageBusImportBody(BaseModel):
+    source_url_path: str
+    label: str = Field(default="")
 
 
 @router.post("/montage/upload")
@@ -1038,6 +1090,7 @@ async def api_montage_upload(files: list[UploadFile] = File(...)) -> dict[str, A
     allowed_audio = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
     allowed = allowed_video | allowed_image | allowed_audio
     uploaded: list[dict[str, Any]] = []
+    manifest = _load_montage_manifest()
 
     for uf in files:
         orig_name = Path(uf.filename or "clip.mp4").name
@@ -1051,23 +1104,8 @@ async def api_montage_upload(files: list[UploadFile] = File(...)) -> dict[str, A
             shutil.copyfileobj(uf.file, f)
 
         kind = "video" if ext in allowed_video else ("image" if ext in allowed_image else "audio")
-        dur, w, h = 5.0, 1080, 1920
-        if kind == "video":
-            cap = _cv2.VideoCapture(str(dest))
-            if cap.isOpened():
-                fps = float(cap.get(_cv2.CAP_PROP_FPS) or 30.0)
-                frames = float(cap.get(_cv2.CAP_PROP_FRAME_COUNT) or 0.0)
-                w = int(cap.get(_cv2.CAP_PROP_FRAME_WIDTH) or 1080)
-                h = int(cap.get(_cv2.CAP_PROP_FRAME_HEIGHT) or 1920)
-                dur = round(frames / max(1.0, fps), 2) if frames > 0 else 5.0
-                cap.release()
-        elif kind == "image":
-            img = _cv2.imread(str(dest))
-            if img is not None:
-                h, w = img.shape[:2]
-            dur = 5.0
-
-        uploaded.append({
+        dur, w, h = _probe_montage_file(dest, kind)
+        entry = {
             "media_id": media_id,
             "filename": orig_name,
             "saved_name": saved_name,
@@ -1076,31 +1114,107 @@ async def api_montage_upload(files: list[UploadFile] = File(...)) -> dict[str, A
             "duration_sec": dur,
             "width": w,
             "height": h,
-        })
+        }
+        manifest[media_id] = entry
+        uploaded.append(entry)
 
     if not uploaded:
         raise HTTPException(status_code=422, detail="No supported video, image, or audio files found.")
+    _save_montage_manifest(manifest)
     return {"items": uploaded}
+
+
+@router.post("/montage/import-bus")
+async def api_montage_import_bus(body: MontageBusImportBody) -> dict[str, Any]:
+    src = _resolve_local_bus_path(body.source_url_path)
+    if src is None or not src.is_file():
+        raise HTTPException(status_code=404, detail="Linked media file not found on disk.")
+    allowed_video = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
+    allowed_image = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+    allowed_audio = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
+    ext = src.suffix.lower()
+    if ext not in (allowed_video | allowed_image | allowed_audio):
+        raise HTTPException(status_code=422, detail=f"Unsupported linked file type: {ext}")
+
+    media_id = f"m_{uuid.uuid4().hex[:10]}"
+    saved_name = f"{media_id}{ext}"
+    dest = MONTAGE_MEDIA_DIR / saved_name
+    shutil.copy2(src, dest)
+    kind = "video" if ext in allowed_video else ("image" if ext in allowed_image else "audio")
+    dur, w, h = _probe_montage_file(dest, kind)
+    clean_label = (Path(body.label).stem if body.label else src.stem).strip() or src.stem
+    orig_name = f"{clean_label}{ext}"
+
+    entry = {
+        "media_id": media_id,
+        "filename": orig_name,
+        "saved_name": saved_name,
+        "kind": kind,
+        "url": f"/api/v1/tools/montage/files/media/{saved_name}",
+        "duration_sec": dur,
+        "width": w,
+        "height": h,
+    }
+    manifest = _load_montage_manifest()
+    manifest[media_id] = entry
+    _save_montage_manifest(manifest)
+    return {"item": entry}
+
+
+@router.post("/montage/analyze-beats")
+async def api_montage_analyze_beats(body: MontageBeatBody) -> dict[str, Any]:
+    target: Path | None = None
+    for p in MONTAGE_MEDIA_DIR.iterdir():
+        if p.is_file() and p.stem == body.media_id:
+            target = p
+            break
+    if target is None:
+        raise HTTPException(status_code=404, detail="Selected audio/video clip not found in Montage Media.")
+
+    def _extract_beats() -> dict[str, Any]:
+        with _tempfile.TemporaryDirectory() as td:
+            wav = Path(td) / "beat_probe.wav"
+            _run_ffmpeg(["-i", str(target), "-vn", "-ac", "2", "-ar", "22050", "-c:a", "pcm_s16le", str(wav)])
+            stereo, sr = _read_wav_stereo(wav)
+            dur = round(len(stereo) / max(1, sr), 2)
+            bpm, beats, waveform = _detect_beats_and_waveform(stereo, sr, num_bars=120)
+            return {
+                "media_id": body.media_id,
+                "bpm": bpm,
+                "beats": beats,
+                "duration_sec": dur,
+                "waveform": waveform,
+            }
+
+    try:
+        return await _run_in_pool(_extract_beats)
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=f"Could not extract audio beats from this clip: {exc}") from exc
 
 
 @router.get("/montage/media")
 async def api_montage_list_media() -> dict[str, Any]:
     allowed_video = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
     allowed_image = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+    manifest = _load_montage_manifest()
     items: list[dict[str, Any]] = []
     for p in sorted(MONTAGE_MEDIA_DIR.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True):
-        if not p.is_file():
+        if not p.is_file() or p.name == "manifest.json":
             continue
         ext = p.suffix.lower()
         kind = "video" if ext in allowed_video else ("image" if ext in allowed_image else "audio")
+        meta = manifest.get(p.stem) or {}
         items.append({
             "media_id": p.stem,
-            "filename": p.name,
+            "filename": meta.get("filename") or p.name,
             "saved_name": p.name,
-            "kind": kind,
+            "kind": meta.get("kind") or kind,
             "url": f"/api/v1/tools/montage/files/media/{p.name}",
+            "duration_sec": meta.get("duration_sec", 5.0),
+            "width": meta.get("width", 1080),
+            "height": meta.get("height", 1920),
         })
-    return {"items": items[:60]}
+    return {"items": items[:80]}
 
 
 @router.post("/montage/render")
@@ -1109,11 +1223,12 @@ async def api_montage_render(body: MontageRenderBody) -> dict[str, Any]:
     render_id = f"mtg_{uuid.uuid4().hex[:10]}"
     out_name = f"{render_id}.mp4"
     out_mp4 = MONTAGE_RENDERS_DIR / out_name
+    dl_stem = sanitize_original_stem(body.title or str(comp.get("title") or ""), "Cinema Montage")
+    dl_name = f"{dl_stem} (Montage).mp4"
 
-    # Build media_id -> local Path map from uploaded files
     media_map: dict[str, Path] = {}
     for p in MONTAGE_MEDIA_DIR.iterdir():
-        if p.is_file():
+        if p.is_file() and p.name != "manifest.json":
             media_map[p.stem] = p
 
     _MONTAGE_RENDERS[render_id] = {
@@ -1121,6 +1236,7 @@ async def api_montage_render(body: MontageRenderBody) -> dict[str, Any]:
         "status": "queued",
         "progress": 0,
         "output_url": "",
+        "download_name": dl_name,
         "error": "",
     }
 
@@ -1135,6 +1251,7 @@ async def api_montage_render(body: MontageRenderBody) -> dict[str, Any]:
                 "status": "completed",
                 "progress": 100,
                 "output_url": f"/api/v1/tools/montage/files/renders/{out_name}",
+                "download_name": dl_name,
                 "size_bytes": out_mp4.stat().st_size if out_mp4.is_file() else 0,
             })
         except Exception as exc:
