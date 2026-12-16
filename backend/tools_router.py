@@ -1487,3 +1487,250 @@ async def api_downloader_status(dl_id: str) -> dict[str, Any]:
     if not st:
         raise HTTPException(status_code=404, detail="Download job not found")
     return st
+
+
+# =============================================================================
+# EXACT DITTO REEL CLONE & HINGLISH AI VIDEO DIRECTOR ENDPOINTS
+# =============================================================================
+from backend.pipeline.ingest import download_reel_url as _download_reel_url
+from backend.tools.ditto_analyzer import analyze_reference_reel_deep
+from backend.tools.ditto_director import (
+    build_ditto_composition,
+    import_external_element_to_media,
+    parse_director_prompt,
+    prepare_selected_song_for_montage,
+    recommend_playable_songs,
+    search_external_elements,
+)
+
+
+class DittoSelectSongBody(BaseModel):
+    preview_url: str = Field(default="")
+    download_query: str = Field(default="")
+    title: str = Field(default="Selected Song")
+    local_media_id: str = Field(default="")
+    full_track: bool = Field(default=False)
+
+
+class DittoBuildBody(BaseModel):
+    ref_analysis: dict[str, Any] | None = None
+    prompt_plan: dict[str, Any] | None = None
+    user_media: list[dict[str, Any]] = Field(default_factory=list)
+    audio_media_id: str = Field(default="")
+    beat_times: list[float] = Field(default_factory=list)
+    aspect: str = Field(default="9:16")
+    fps: int = Field(default=30)
+
+
+class DittoImportElementBody(BaseModel):
+    download_url: str = Field(default="")
+    title: str = Field(default="Element")
+    local_media_id: str = Field(default="")
+
+
+@router.post("/ditto/analyze")
+async def api_ditto_analyze(
+    ref_file: UploadFile | None = File(default=None),
+    ref_url: str = Form(default=""),
+    prompt: str = Form(default=""),
+) -> dict[str, Any]:
+    has_file = ref_file is not None and bool(ref_file.filename)
+    has_url = bool(ref_url.strip())
+    has_prompt = bool(prompt.strip())
+    if not has_file and not has_url and not has_prompt:
+        raise HTTPException(
+            status_code=422,
+            detail="Paste a Reference Reel URL, upload a Reference Video, or enter an AI editing prompt (English / Hinglish).",
+        )
+
+    run_id, wdir = _new_run_dir("ditto")
+    file_base = f"/api/v1/tools/files/{run_id}"
+    montage_url_prefix = "/api/v1/tools/montage/files/media"
+
+    ref_analysis: dict[str, Any] | None = None
+    ref_song_option: dict[str, Any] | None = None
+    ref_title = ""
+
+    if has_file or has_url:
+        if has_file and ref_file is not None:
+            orig_name = Path(ref_file.filename or "reference_reel.mp4").name
+            ext = Path(orig_name).suffix.lower() or ".mp4"
+            if ext not in {".mp4", ".mov", ".webm", ".mkv", ".m4v"}:
+                raise HTTPException(status_code=422, detail="Upload an MP4, MOV, WebM, or MKV reference video.")
+            ref_path = _save_upload(ref_file, wdir, f"reference{ext}")
+            ref_title = Path(orig_name).stem
+        else:
+            try:
+                dl_info = await _run_in_pool(_download_reel_url, ref_url.strip(), wdir)
+                ref_path = dl_info["video_path"]
+                ref_title = dl_info.get("title") or "Reference Reel"
+            except Exception as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        ref_analysis = await _run_in_pool(
+            analyze_reference_reel_deep,
+            ref_path,
+            wdir,
+            file_url_base=file_base,
+        )
+
+        # Register reference video & extracted audio inside MONTAGE_MEDIA_DIR so preview & MP4 export work 1:1
+        manifest = _load_montage_manifest()
+        ref_mid = f"ref_{uuid.uuid4().hex[:8]}"
+        ref_saved = f"{ref_mid}{ref_path.suffix.lower()}"
+        shutil.copy2(ref_path, MONTAGE_MEDIA_DIR / ref_saved)
+        vmeta = ref_analysis.get("video_meta") or {}
+        ref_entry = {
+            "media_id": ref_mid,
+            "filename": f"{ref_title}{ref_path.suffix.lower()}",
+            "saved_name": ref_saved,
+            "kind": "video",
+            "url": f"{montage_url_prefix}/{ref_saved}",
+            "duration_sec": vmeta.get("duration_sec", 6.0),
+            "width": vmeta.get("width", 1080),
+            "height": vmeta.get("height", 1920),
+        }
+        manifest[ref_mid] = ref_entry
+        ref_analysis["ref_media_id"] = ref_mid
+        ref_analysis["ref_media_entry"] = ref_entry
+
+        ref_mp3 = wdir / "ref_audio.mp3"
+        if ref_mp3.is_file():
+            aud_mid = f"refaud_{uuid.uuid4().hex[:8]}"
+            aud_saved = f"{aud_mid}.mp3"
+            shutil.copy2(ref_mp3, MONTAGE_MEDIA_DIR / aud_saved)
+            manifest[aud_mid] = {
+                "media_id": aud_mid,
+                "filename": f"{ref_title} (Original Reel Audio).mp3",
+                "saved_name": aud_saved,
+                "kind": "audio",
+                "url": f"{montage_url_prefix}/{aud_saved}",
+                "duration_sec": vmeta.get("duration_sec", 6.0),
+                "width": 0,
+                "height": 0,
+            }
+            ref_analysis["ref_audio_media_id"] = aud_mid
+            dur_s = int(round(float(vmeta.get("duration_sec") or 15)))
+            mm, ss = divmod(dur_s, 60)
+            ref_song_option = {
+                "song_id": aud_mid,
+                "title": f"Original Reel Audio — {ref_title[:42]}",
+                "artist": f"Exact Ditto Timing · {ref_analysis.get('bpm', 120)} BPM",
+                "vibe": "Exact Reference Song & Beat Grid",
+                "duration_str": f"{mm}:{ss:02d}",
+                "artwork_url": (ref_analysis.get("moments") or [{}])[0].get("thumb_url", ""),
+                "preview_url": f"{montage_url_prefix}/{aud_saved}",
+                "download_query": "",
+                "local_media_id": aud_mid,
+                "bpm": ref_analysis.get("bpm", 120.0),
+                "beat_times": ref_analysis.get("beat_times", []),
+                "source": "Reference Reel",
+            }
+        _save_montage_manifest(manifest)
+
+    prompt_plan = await _run_in_pool(parse_director_prompt, prompt)
+    songs = await _run_in_pool(
+        recommend_playable_songs,
+        prompt_plan.get("song_queries") or ["Ilahi Arijit Singh", "A Sky Full of Stars"],
+        audio_cache_dir=MONTAGE_MEDIA_DIR,
+        url_prefix=montage_url_prefix,
+        limit=6,
+    )
+    if ref_song_option is not None:
+        songs = [ref_song_option] + songs
+
+    return {
+        "run_id": run_id,
+        "ref_title": ref_title,
+        "ref_analysis": ref_analysis,
+        "prompt_plan": prompt_plan,
+        "recommended_songs": songs,
+    }
+
+
+@router.get("/ditto/search-songs")
+async def api_ditto_search_songs(q: str = "Cinematic Bollywood") -> dict[str, Any]:
+    songs = await _run_in_pool(
+        recommend_playable_songs,
+        [q.strip() or "Cinematic Bollywood"],
+        audio_cache_dir=MONTAGE_MEDIA_DIR,
+        url_prefix="/api/v1/tools/montage/files/media",
+        limit=8,
+    )
+    return {"query": q, "items": songs}
+
+
+@router.post("/ditto/select-song")
+async def api_ditto_select_song(body: DittoSelectSongBody) -> dict[str, Any]:
+    try:
+        res = await _run_in_pool(
+            prepare_selected_song_for_montage,
+            preview_url=body.preview_url.strip(),
+            download_query=body.download_query.strip(),
+            title=body.title.strip() or "Selected Song",
+            local_media_id=body.local_media_id.strip(),
+            full_track=body.full_track,
+            montage_media_dir=MONTAGE_MEDIA_DIR,
+            url_prefix="/api/v1/tools/montage/files/media",
+        )
+        manifest = _load_montage_manifest()
+        manifest[res["media_id"]] = {
+            "media_id": res["media_id"],
+            "filename": res["filename"],
+            "saved_name": res["saved_name"],
+            "kind": "audio",
+            "url": res["url"],
+            "duration_sec": res["duration_sec"],
+            "width": 0,
+            "height": 0,
+        }
+        _save_montage_manifest(manifest)
+        return res
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.post("/ditto/build-composition")
+async def api_ditto_build_composition(body: DittoBuildBody) -> dict[str, Any]:
+    comp = await _run_in_pool(
+        build_ditto_composition,
+        ref_analysis=body.ref_analysis,
+        prompt_plan=body.prompt_plan,
+        user_media=body.user_media,
+        audio_media_id=body.audio_media_id,
+        beat_times=body.beat_times,
+        aspect=body.aspect,
+        fps=body.fps,
+    )
+    return {"composition": comp}
+
+
+@router.get("/ditto/search-elements")
+async def api_ditto_search_elements(q: str = "") -> dict[str, Any]:
+    items = await _run_in_pool(
+        search_external_elements,
+        q,
+        media_dir=MONTAGE_MEDIA_DIR,
+        url_prefix="/api/v1/tools/montage/files/media",
+        limit=12,
+    )
+    return {"query": q, "items": items}
+
+
+@router.post("/ditto/import-element")
+async def api_ditto_import_element(body: DittoImportElementBody) -> dict[str, Any]:
+    try:
+        item = await _run_in_pool(
+            import_external_element_to_media,
+            download_url=body.download_url.strip(),
+            title=body.title.strip() or "Element",
+            local_media_id=body.local_media_id.strip(),
+            media_dir=MONTAGE_MEDIA_DIR,
+            url_prefix="/api/v1/tools/montage/files/media",
+        )
+        manifest = _load_montage_manifest()
+        manifest[item["media_id"]] = item
+        _save_montage_manifest(manifest)
+        return {"item": item}
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

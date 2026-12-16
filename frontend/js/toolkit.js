@@ -48,7 +48,7 @@
   };
 
   const TOOLS = [
-    { group: "FLAGSHIP PRO STUDIO", id: "reel_recreate", name: "Reel Recreate", sub: "7-Step Clone + Aesthetic Shot Picker", icon: ICONS.reel, badge: "MAIN", rrTab: "rr-slices" },
+    { group: "FLAGSHIP PRO STUDIO", id: "reel_recreate", name: "Reel Recreate", sub: "Exact Ditto Moment Clone · Masks · OCR Text · Song Picker", icon: ICONS.reel, badge: "MAIN", rrTab: "rr-slices" },
     { group: "FLAGSHIP PRO STUDIO", id: "cinema_montage", name: "Cinema Montage Studio", sub: "Text Masking · Split-Screen · 12 Mask Transitions · 1080p", icon: ICONS.montage, badge: "NEW" },
     { group: "FLAGSHIP PRO STUDIO", id: "free_ai_assistant", name: "Free AI Assistant", sub: "Chat · Voice Mic · PDF/File AI · Image Gen · History", icon: ICONS.aiassist, badge: "AI" },
     { group: "FLAGSHIP PRO STUDIO", id: "srt_studio", name: "AI Subtitle & SRT Pro", sub: "All Languages · Hinglish · Word/Sentence · AE .AEP", icon: ICONS.captions, badge: "SRT" },
